@@ -5,11 +5,16 @@ Rutas:
     GET  /            -> pantalla del portátil (static/pantalla.html)
     GET  /jugar       -> página del móvil (static/jugar.html)
     GET  /qr.svg      -> QR para que los móviles entren
-    WS   /ws/pantalla -> la pantalla manda acciones ("siguiente", "reiniciar"...)
+    WS   /ws/pantalla -> la pantalla manda acciones ("siguiente", "ajustes"...)
     WS   /ws/jugador  -> cada móvil se une, vota y sospecha
 
 Idea clave: el estado vive en UN objeto `Juego` (app/game.py). Cada vez que
 algo cambia, `difundir()` manda a cada conexión su vista actualizada.
+
+Además corre un bucle en segundo plano (`bucle_reloj`) que cada medio segundo:
+  - llama a `juego.tick()` para que las fases con tiempo avancen solas
+  - si las preguntas de IA están activadas, mantiene una pequeña reserva
+
 Arranque:  uvicorn app.main:app --host 0.0.0.0 --port 8000
 """
 from __future__ import annotations
@@ -17,6 +22,8 @@ from __future__ import annotations
 import asyncio
 import io
 import json
+import random
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import segno
@@ -26,7 +33,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from . import ai
-from .game import Juego
+from .game import Fase, Juego
 
 RAIZ = Path(__file__).resolve().parent.parent
 load_dotenv(RAIZ / ".env")
@@ -34,12 +41,60 @@ load_dotenv(RAIZ / ".env")
 with open(RAIZ / "preguntas.json", encoding="utf-8") as f:
     PREGUNTAS = json.load(f)
 
-app = FastAPI(title="¡Suéltala!")
-app.mount("/static", StaticFiles(directory=RAIZ / "static"), name="static")
+RESERVA_IA = 2   # preguntas de IA que intentamos tener preparadas
 
 juego = Juego(PREGUNTAS)
 pantallas: set[WebSocket] = set()
 conexiones: dict[str, WebSocket] = {}   # id_jugador -> su WebSocket
+_generando_pregunta = False
+
+
+# ---------------------------------------------------------------- bucle de fondo
+async def bucle_reloj() -> None:
+    while True:
+        await asyncio.sleep(0.5)
+        try:
+            evento = juego.tick()
+            if evento == "pedir_ia":
+                asyncio.create_task(pedir_contraargumento())
+            if evento:
+                await difundir()
+            rellenar_reserva_ia()
+        except Exception as e:   # que un fallo puntual no mate el reloj
+            print(f"[reloj] error: {e!r}")
+
+
+def rellenar_reserva_ia() -> None:
+    global _generando_pregunta
+    if juego.ajustes.preguntas_ia and len(juego.cola_ia) < RESERVA_IA and not _generando_pregunta:
+        _generando_pregunta = True
+        asyncio.create_task(generar_pregunta_ia())
+
+
+async def generar_pregunta_ia() -> None:
+    global _generando_pregunta
+    try:
+        picante = juego.ajustes.picante
+        categoria = random.choice(list(ai.CATEGORIAS))
+        evitar = [Juego.clave(p) for p in juego.cola_ia] + list(juego._usadas)
+        p = await ai.generar_pregunta(picante, categoria, evitar)
+        if p and juego.ajustes.picante == picante:   # por si cambiaron el picante mientras
+            juego.cola_ia.append(p)
+        elif not p:
+            await asyncio.sleep(10)   # Groq falló: no lo bombardeamos
+    finally:
+        _generando_pregunta = False
+
+
+@asynccontextmanager
+async def ciclo_de_vida(app: FastAPI):
+    tarea = asyncio.create_task(bucle_reloj())
+    yield
+    tarea.cancel()
+
+
+app = FastAPI(title="¡Suéltala!", lifespan=ciclo_de_vida)
+app.mount("/static", StaticFiles(directory=RAIZ / "static"), name="static")
 
 
 # ---------------------------------------------------------------- páginas
@@ -53,6 +108,11 @@ async def pagina_jugador():
     return FileResponse(RAIZ / "static" / "jugar.html")
 
 
+@app.get("/favicon.ico")
+async def favicon():
+    return FileResponse(RAIZ / "static" / "img" / "favicon.svg", media_type="image/svg+xml")
+
+
 @app.get("/qr.svg")
 async def qr(data: str):
     buf = io.BytesIO()
@@ -63,7 +123,8 @@ async def qr(data: str):
 
 @app.get("/salud")
 async def salud():
-    return {"ok": True, "jugadores": len(juego.jugadores), "fase": juego.fase.value}
+    return {"ok": True, "jugadores": len(juego.jugadores), "fase": juego.fase.value,
+            "reserva_ia": len(juego.cola_ia)}
 
 
 # ---------------------------------------------------------------- difusión
@@ -90,7 +151,7 @@ async def pedir_contraargumento() -> None:
     if not ronda or ronda.opcion_mayoritaria is None:
         return
     texto = await ai.contraargumento(ronda.pregunta, ronda.opciones, ronda.opcion_mayoritaria)
-    if juego.ronda is not ronda:          # mientras tanto ya se pasó de ronda
+    if juego.ronda is not ronda or juego.fase != Fase.RESULTADO:   # ya se pasó de ronda
         return
     if texto:
         juego.poner_contraargumento(texto)
@@ -116,6 +177,8 @@ async def ws_pantalla(ws: WebSocket):
                 juego.saltar_pregunta()
             elif accion == "reiniciar":
                 juego.reiniciar()
+            elif accion == "ajustes":
+                juego.cambiar_ajustes(msg.get("valores") or {})
             elif accion == "expulsar":
                 jid = str(msg.get("id", ""))
                 juego.expulsar(jid)

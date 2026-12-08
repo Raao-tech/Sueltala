@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>¡Suéltala! · Pantalla</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/estilo.css">
 </head>
 <body>
@@ -17,11 +18,14 @@
       <ul id="jugadores" class="lista-jugadores"></ul>
       <div class="suave" style="font-size:.8em">Toca un jugador para expulsarlo.<br>Espacio o → = siguiente.</div>
       <div class="controles">
+        <button class="secundario" id="btn-ajustes">⚙️ Ajustes</button>
         <button class="secundario" id="btn-saltar">Saltar pregunta</button>
         <button class="secundario" id="btn-reiniciar">Reiniciar</button>
       </div>
     </aside>
   </div>
+  <img id="gato" class="gato-escena" alt="">
+  <div id="modal" class="modal" hidden></div>
   <script src="/static/comun.js"></script>
   <script src="/static/pantalla.js"></script>
 </body>

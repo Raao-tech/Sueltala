@@ -6,8 +6,8 @@ jugador entra desde su **móvil** escaneando un QR (estilo Jackbox/Kahoot).
 Sale una pregunta (hipotética, incómoda, polémica, existencial o *¿quién es más
 probable que…?*), todos votan en secreto, se revela quién votó qué y… a debatir.
 
-> Estado: v0.1 — modo debate completo. El Pictionary con webcam está pendiente
-> (ver [Ideas futuras](#ideas-futuras)).
+> Estado: v0.2 — modo debate con ajustes, relojes, partidas con podio, 130 preguntas
+> clasificadas y gatos 🐱. El Pictionary con webcam está pendiente (ver [Ideas futuras](#ideas-futuras)).
 
 ---
 
@@ -29,6 +29,18 @@ probable que…?*), todos votan en secreto, se revela quién votó qué y… a d
    - Si se libra: **+3** para el infiltrado.
 
 Los umbrales y puntos se cambian arriba del todo en [`app/game.py`](app/game.py).
+
+### Ajustes (se eligen en la pantalla, en el lobby o con el botón ⚙️)
+
+| Ajuste | Opciones | Qué hace |
+|---|---|---|
+| ⏱ Tiempo para votar | sin límite, 15–60 s | Al acabarse pasa sola de fase. Si votan todos antes, pasa a los 2 s |
+| 🗣️ Tiempo de debate | sin límite, 1–5 min | Cuenta atrás en la revelación y en el resultado |
+| 🔁 Rondas | ∞, 5, 10, 15, 20 | Al llegar al número elegido sale el **podio** con premios especiales |
+| 🌶️ Picante | suave, medio, sin filtro | Filtra qué preguntas pueden salir |
+| ✨ Preguntas de la IA | no / sí | Mezcla preguntas inventadas por la IA (~40 % de las rondas) |
+
+Premios del final: 🌪️ La veleta, 🦄 A contracorriente, 🐑 Del rebaño, 🕵️ Infiltrado perfecto, 🔎 Detective.
 
 ---
 
@@ -89,7 +101,8 @@ Sueltala/
 ├── static/
 │   ├── pantalla.html/.js   ← Lo que se ve en el portátil.
 │   ├── jugar.html/.js      ← Lo que se ve en el móvil.
-│   ├── comun.js            ← Utilidades compartidas (conexión, categorías).
+│   ├── comun.js            ← Utilidades compartidas (conexión, categorías, reloj, gatos).
+│   ├── img/                ← Los gatos (SVG) y el favicon.
 │   └── estilo.css
 ├── preguntas.json     ← Las preguntas. Añade aquí las vuestras.
 ├── tests/test_game.py ← Tests de las reglas:  python -m pytest -q
@@ -103,14 +116,16 @@ Si algo falla, lee [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ### Añadir preguntas
 
-En `preguntas.json`, cada pregunta es:
+En `preguntas.json` (130 preguntas de serie), cada pregunta es:
 
 ```json
-{"categoria": "polemica", "pregunta": "¿…?", "opciones": ["A", "B", "C"]}
+{"categoria": "polemica", "picante": 2, "pregunta": "¿…?", "opciones": ["A", "B", "C"]}
 ```
 
-Categorías: `hipotetica`, `incomoda`, `polemica`, `existencial`, `quien`.
-En `quien` pon `"opciones": null`: las opciones serán los nombres de los jugadores.
+- Categorías: `hipotetica`, `dilema`, `incomoda`, `polemica`, `existencial`, `uni`, `quien`.
+- `picante`: 1 suave · 2 medio · 3 sin filtro.
+- En `quien` pon `"opciones": null`: las opciones serán los nombres de los jugadores.
+- Entre 2 y 4 opciones. Ejecuta `python -m pytest -q` después: hay un test que valida el fichero.
 
 ---
 
@@ -127,6 +142,6 @@ En `quien` pon `"opciones": null`: las opciones serán los nombres de los jugado
 
 - Modo **Pictionary** con la webcam (dibujar con el dedo, MediaPipe Hands).
 - **Consenso**: el grupo tiene X minutos para ponerse de acuerdo en una opción.
-- Preguntas generadas por IA a partir de un tema.
-- Termómetro de picante (suave / medio / sin filtro).
-- Títulos al final de la partida ("el más polémico", "el que siempre va con la mayoría"…).
+- Que los jugadores escriban preguntas desde el móvil antes de empezar.
+- Puntos por convencer (si alguien se pasa a tu opción en el segundo voto).
+- Sonidos opcionales.

@@ -170,3 +170,138 @@ def test_saltar_pregunta_solo_en_voto1():
     j.avanzar()
     j.saltar_pregunta()
     assert j.ronda.numero == 1 and j.fase == Fase.VOTO1
+
+
+# ---------------------------------------------------------------- ajustes y relojes
+
+def test_ajustes_validos_e_invalidos():
+    j, _ = juego_con(1)
+    j.cambiar_ajustes({"tiempo_voto": "30", "rondas": 5, "picante": 3, "preguntas_ia": 1})
+    assert (j.ajustes.tiempo_voto, j.ajustes.rondas, j.ajustes.picante, j.ajustes.preguntas_ia) == (30, 5, 3, True)
+    j.cambiar_ajustes({"tiempo_voto": 7, "rondas": "mucho", "inventado": 1})
+    assert j.ajustes.tiempo_voto == 30 and j.ajustes.rondas == 5
+
+
+def test_reloj_de_voto_avanza_solo():
+    j, ids = juego_con(3)
+    j.cambiar_ajustes({"tiempo_voto": 20})
+    j.avanzar(ahora=1000)
+    assert j.fase == Fase.VOTO1 and j.fin_fase == 1020
+    assert j.tick(ahora=1010) is None
+    assert j.tick(ahora=1020) == "cambio"
+    assert j.fase == Fase.REVELACION
+
+
+def test_sin_limite_no_avanza_solo():
+    j, ids = juego_con(3)
+    j.cambiar_ajustes({"tiempo_voto": 0, "tiempo_debate": 0})
+    j.avanzar(ahora=0)
+    assert j.fin_fase is None
+    assert j.tick(ahora=10_000) is None and j.fase == Fase.VOTO1
+
+
+def test_si_votan_todos_avanza_tras_la_gracia():
+    j, ids = juego_con(3)
+    j.cambiar_ajustes({"tiempo_voto": 0})          # incluso sin límite de tiempo
+    j.avanzar(ahora=0)
+    for jid in ids:
+        j.votar(jid, 0)
+    assert j.tick(ahora=5) == "cambio"            # empieza la cuenta atrás corta
+    assert j.fin_fase == 5 + g.GRACIA_TODOS_VOTARON
+    assert j.tick(ahora=5 + g.GRACIA_TODOS_VOTARON) == "cambio"
+    assert j.fase == Fase.REVELACION
+
+
+def test_reloj_de_debate():
+    j, ids = juego_con(3)
+    j.cambiar_ajustes({"tiempo_voto": 0, "tiempo_debate": 60})
+    j.avanzar(ahora=0)
+    j.avanzar(ahora=0)                            # -> REVELACION
+    assert j.fin_fase == 60
+    j.tick(ahora=60)
+    assert j.fase == Fase.VOTO2
+
+
+def test_partida_con_rondas_y_podio():
+    j, ids = juego_con(3)
+    j.cambiar_ajustes({"rondas": 5, "tiempo_voto": 0})
+    for _ in range(100):
+        if j.fase == Fase.FINAL:
+            break
+        j.avanzar()
+    assert j.fase == Fase.FINAL and j.numero_ronda == 5
+    v = j.vista_pantalla()
+    assert len(v["final"]["podio"]) == 3
+    assert "final" in j.vista_jugador(ids[0])
+    j.avanzar()                                    # FINAL -> LOBBY con puntos a cero
+    assert j.fase == Fase.LOBBY and all(x.puntos == 0 for x in j.jugadores.values())
+
+
+def test_picante_filtra_preguntas():
+    preguntas = [
+        {"categoria": "hipotetica", "pregunta": "suave", "opciones": ["a", "b"], "picante": 1},
+        {"categoria": "incomoda", "pregunta": "fuerte", "opciones": ["a", "b"], "picante": 3},
+    ]
+    j, ids = juego_con(2, preguntas=preguntas)
+    j.cambiar_ajustes({"picante": 1})
+    vistas = set()
+    for _ in range(10):
+        j.fase = Fase.LOBBY
+        j.avanzar()
+        vistas.add(j.ronda.pregunta)
+    assert vistas == {"suave"}
+
+
+def test_no_repite_preguntas_hasta_agotarlas():
+    preguntas = [{"categoria": "hipotetica", "pregunta": f"p{i}", "opciones": ["a", "b"]} for i in range(5)]
+    j, ids = juego_con(2, preguntas=preguntas)
+    vistas = []
+    for _ in range(5):
+        j.fase = Fase.LOBBY
+        j.avanzar()
+        vistas.append(j.ronda.pregunta)
+    assert len(set(vistas)) == 5
+
+
+def test_preguntas_de_la_ia_se_usan():
+    j, ids = juego_con(2)
+    j.cambiar_ajustes({"preguntas_ia": True})
+    g.PROB_PREGUNTA_IA = 1.0
+    j.cola_ia.append({"categoria": "polemica", "pregunta": "¿IA?", "opciones": ["x", "y"], "origen": "ia"})
+    j.avanzar()
+    assert j.ronda.pregunta == "¿IA?" and j.ronda.origen == "ia"
+    g.PROB_PREGUNTA_IA = 0.4
+
+
+def test_titulos_veleta():
+    j, ids = juego_con(3)
+    llegar_a_voto2(j, {ids[0]: 0, ids[1]: 0, ids[2]: 1})
+    j.votar(ids[2], 0)                              # cambia de opinión
+    j.avanzar()
+    titulos = {t["titulo"]: t["nombre"] for t in j.titulos()}
+    assert titulos["🌪️ La veleta"] == j.nombre(ids[2])
+
+
+def test_dilemas_con_mismo_texto_no_se_confunden():
+    preguntas = [{"categoria": "dilema", "pregunta": "¿Qué prefieres?", "opciones": [f"a{i}", f"b{i}"]} for i in range(4)]
+    j, ids = juego_con(2, preguntas=preguntas)
+    vistas = []
+    for _ in range(4):
+        j.fase = Fase.LOBBY
+        j.avanzar()
+        vistas.append(tuple(j.ronda.opciones))
+    assert len(set(vistas)) == 4
+
+
+def test_bateria_real_es_valida():
+    import json, pathlib
+    preguntas = json.loads((pathlib.Path(__file__).parent.parent / "preguntas.json").read_text(encoding="utf-8"))
+    assert len(preguntas) >= 100
+    claves = set()
+    for p in preguntas:
+        assert p["categoria"] in {"hipotetica", "dilema", "incomoda", "polemica", "existencial", "uni", "quien"}
+        assert p["picante"] in (1, 2, 3)
+        if p["categoria"] != "quien":
+            assert 2 <= len(p["opciones"]) <= 4
+        assert Juego.clave(p) not in claves
+        claves.add(Juego.clave(p))

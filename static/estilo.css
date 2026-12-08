@@ -9,6 +9,7 @@
   --mal: #ff5c5c;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0; background: var(--fondo); color: var(--texto);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -30,7 +31,7 @@ button:disabled { opacity: .5; cursor: default; }
 .lateral { background: var(--panel); border-left: 1px solid var(--borde); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
 .lateral img { width: 100%; background: white; border-radius: 12px; }
 .lateral .url { font-size: .75em; word-break: break-all; color: var(--suave); }
-.titulo { font-size: 4em; margin: 0; letter-spacing: -1px; }
+.titulo { font-size: 3.4em; margin: 0; letter-spacing: -1px; }
 .pregunta { font-size: 2.4em; line-height: 1.2; margin: 0; }
 .opciones { display: grid; gap: 14px; }
 .opcion { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; padding: 16px 20px; position: relative; overflow: hidden; }
@@ -47,7 +48,7 @@ button:disabled { opacity: .5; cursor: default; }
 .lista-jugadores { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .lista-jugadores li { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: var(--fondo); cursor: pointer; }
 .lista-jugadores li.desconectado { opacity: .4; }
-.qr-grande { width: 320px; background: white; border-radius: 16px; }
+.qr-grande { width: 220px; background: white; border-radius: 16px; }
 .lobby { display: flex; gap: 48px; align-items: center; }
 .revelacion-grande { font-size: 3em; margin: 0; }
 
@@ -68,3 +69,37 @@ button:disabled { opacity: .5; cursor: default; }
   .escenario { padding: 24px; }
   .lobby { flex-direction: column; }
 }
+
+/* ---------- v0.2: reloj, ajustes, gatos, podio ---------- */
+.cabecera-escenario { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.reloj { margin-left: auto; font-size: 2em; font-weight: 800; font-variant-numeric: tabular-nums;
+  background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; padding: .15em .6em; }
+.reloj.urgente { color: var(--mal); border-color: var(--mal); animation: latido .5s infinite alternate; }
+@keyframes latido { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+.gato-escena { position: fixed; right: 300px; bottom: 16px; width: 170px; pointer-events: none;
+  animation: flotar 3s ease-in-out infinite; filter: drop-shadow(0 8px 12px rgba(0,0,0,.4)); }
+@keyframes flotar { 50% { transform: translateY(-8px) rotate(-2deg); } }
+.gato-movil { width: 90px; align-self: center; animation: flotar 3s ease-in-out infinite; }
+
+.ajustes { background: var(--panel); border: 1px solid var(--borde); border-radius: 16px; padding: 18px 22px;
+  display: grid; gap: 14px; }
+.ajustes h3 { margin: 0; }
+.ajuste { display: grid; grid-template-columns: 170px 1fr; gap: 10px; align-items: center; }
+.ajuste .grupo { display: flex; flex-wrap: wrap; gap: 6px; }
+.ajuste button { padding: .45em .8em; border-radius: 999px; background: var(--fondo); border: 1px solid var(--borde);
+  color: var(--texto); font-weight: 500; }
+.ajuste button.activo { background: var(--acento); border-color: var(--acento); font-weight: 700; }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 10; }
+.modal .ajustes { width: min(760px, 92vw); }
+
+.podio { display: flex; align-items: flex-end; justify-content: center; gap: 16px; margin-top: 8px; }
+.podio .puesto { width: 170px; text-align: center; }
+.podio .bloque { border-radius: 14px 14px 0 0; display: grid; place-items: center; font-size: 2.4em; font-weight: 900; }
+.podio .nombre { font-size: 1.3em; font-weight: 700; margin: 6px 0 2px; }
+.titulos { display: flex; flex-wrap: wrap; gap: 10px; }
+.titulo-premio { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; padding: 10px 14px; }
+.titulo-premio b { display: block; font-size: 1.1em; }
+
+@media (max-width: 900px) { .gato-escena { display: none; } .ajuste { grid-template-columns: 1fr; } }

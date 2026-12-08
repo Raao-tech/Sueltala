@@ -31,9 +31,23 @@ arreglar el juego si algo se rompe.
 ```
 LOBBY ─► VOTO1 ─► REVELACION ─► VOTO2 ─► RESULTADO ─┬─────────────────────────► VOTO1 (nueva ronda)
                                                     └─(si hay infiltrado)─► CAZA ─► DESENMASCARADO ─► VOTO1
+                       al llegar al número de rondas elegido ─► FINAL (podio) ─► LOBBY
 ```
 
-Solo la pantalla hace avanzar las fases (`Juego.avanzar()`). Los móviles solo
+Las fases avanzan de dos formas:
+- **La pantalla** pulsa "Siguiente" → `Juego.avanzar()`.
+- **El reloj**: `bucle_reloj()` en `main.py` llama cada 0,5 s a `Juego.tick()`. Si la fase
+  tiene tiempo (`fin_fase`) y se acaba, avanza. En las votaciones, si ya han votado todos,
+  `tick()` recorta el tiempo a 2 s (`GRACIA_TODOS_VOTARON`).
+
+Los relojes se configuran con `Ajustes` (`tiempo_voto`, `tiempo_debate`). El servidor
+manda en cada estado `reloj.fin_ms` y `reloj.ahora_ms`; el navegador solo pinta la cuenta
+atrás (`comun.js` → `pintarReloj`), corrigiendo la diferencia de hora entre dispositivos.
+
+Además, si las preguntas de IA están activadas, `bucle_reloj()` mantiene una reserva de
+2 preguntas en `juego.cola_ia` (generadas con `ai.generar_pregunta`).
+
+Las fases las controla el juego. Los móviles solo
 pueden votar en VOTO1/VOTO2 y sospechar en CAZA; si mandan algo fuera de su fase,
 el juego lo ignora (`votar()` devuelve `False`).
 
@@ -45,6 +59,7 @@ arriba del todo del fichero (`UMBRAL_IA`, `UMBRAL_MINORIA`, `PROB_INFILTRADO`…
 **Pantalla → servidor** (`/ws/pantalla`):
 ```json
 {"accion": "siguiente"} | {"accion": "saltar"} | {"accion": "reiniciar"} | {"accion": "expulsar", "id": "ab12cd34"}
+{"accion": "ajustes", "valores": {"tiempo_voto": 20, "rondas": 10, "picante": 3, "preguntas_ia": true}}
 ```
 
 **Móvil → servidor** (`/ws/jugador`):
@@ -81,6 +96,9 @@ propio infiltrado. `vista_pantalla()` nunca lo incluye hasta DESENMASCARADO
 | Una regla no hace lo esperado | `app/game.py` → `_aplicar_regla()`. Añade un test en `tests/test_game.py` que reproduzca el caso y ejecuta `python -m pytest -q`. |
 | Algo se ve mal en el móvil | `static/jugar.js` → función `pintar()`. Abre las DevTools del navegador (F12) para ver errores de JavaScript. |
 | Algo se ve mal en la pantalla | `static/pantalla.js` → función `pintar()`. |
+| La fase pasa sola y no queréis | Pon "Sin límite" en los ajustes de tiempo (botón ⚙️). Ojo: si votan todos, avanza igualmente a los 2 s. |
+| No salen preguntas de la IA | Mira `/salud` → `reserva_ia`. Si es 0, la terminal dirá por qué con líneas `[ia] ...` |
+| No se puede pulsar nada en la pantalla | Algo tapa la página: revisa en F12 si hay un elemento encima (pasó con el modal de ajustes). |
 | "Address already in use" al arrancar | Ya hay otro servidor en el puerto 8000: `pkill -f uvicorn` o usa otro puerto. |
 
 ### Cómo depurar paso a paso

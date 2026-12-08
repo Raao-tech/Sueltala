@@ -5,33 +5,60 @@ Aquí NO hay red, ni WebSockets, ni IA: solo el estado de la partida y las
 reglas. Por eso se puede probar con tests sin levantar el servidor
 (ver tests/test_game.py).
 
-Flujo de una ronda:
+Flujo de una partida:
 
     LOBBY ──► VOTO1 ──► REVELACION ──► VOTO2 ──► RESULTADO ──┬──► (nueva ronda) VOTO1
                                                              │
                                           si hay infiltrado  └──► CAZA ──► DESENMASCARADO ──► VOTO1
 
-La pantalla (el portátil) es quien pulsa "Siguiente" y llama a `avanzar()`.
-Los móviles solo votan (`votar`) y, en la fase CAZA, señalan sospechosos
-(`sospechar`).
+    …y cuando se llega al número de rondas elegido ──► FINAL (podio) ──► LOBBY
+
+Quién hace avanzar las fases:
+  - La pantalla, pulsando "Siguiente"  → `avanzar()`
+  - El reloj: el servidor llama a `tick()` cada medio segundo. Si se acaba el
+    tiempo de la fase, o si en una votación ya han votado todos, avanza solo.
+
+Los tiempos, las rondas y el picante se eligen desde la pantalla (`Ajustes`).
 """
 from __future__ import annotations
 
 import random
+import time
 import uuid
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from enum import Enum
 
 # ---------------------------------------------------------------------------
-# Ajustes de las reglas (cámbialos aquí si al jugar no os convencen)
+# Reglas (cámbialas aquí si al jugar no os convencen)
 # ---------------------------------------------------------------------------
-UMBRAL_IA = 0.8          # si la opción ganadora tiene >= 80 % de votos -> contraargumento de la IA
-UMBRAL_MINORIA = 0.5     # si tiene >= 50 % (y < 80 %) -> la minoría tiene que defenderse
+UMBRAL_IA = 0.8          # opción ganadora con >= 80 % de votos -> contraargumento de la IA
+UMBRAL_MINORIA = 0.5     # con >= 50 % (y < 80 %) -> la minoría tiene que defenderse
 PROB_INFILTRADO = 0.7    # probabilidad de infiltrado si la ronda anterior NO lo tuvo
 MIN_JUGADORES_INFILTRADO = 3
 PUNTOS_INFILTRADO_LIBRE = 3   # el infiltrado no fue pillado
 PUNTOS_CAZADOR = 1            # por cada jugador que señaló bien al infiltrado
+PROB_PREGUNTA_IA = 0.4        # con preguntas IA activadas, % de rondas que usan una
+GRACIA_TODOS_VOTARON = 2.0    # segundos de margen cuando ya han votado todos
+TIEMPO_DESENMASCARADO = 10    # segundos que se ve quién era el infiltrado (si hay reloj de voto)
+
+# Valores que se pueden elegir desde la pantalla (0 = sin límite / infinitas)
+OPCIONES_AJUSTES = {
+    "tiempo_voto": [0, 15, 20, 30, 45, 60],
+    "tiempo_debate": [0, 60, 90, 120, 180, 300],
+    "rondas": [0, 5, 10, 15, 20],
+    "picante": [1, 2, 3],            # 1 suave · 2 medio · 3 sin filtro
+    "preguntas_ia": [False, True],
+}
+
+
+@dataclass
+class Ajustes:
+    tiempo_voto: int = 20
+    tiempo_debate: int = 0
+    rondas: int = 0
+    picante: int = 2
+    preguntas_ia: bool = False
 
 
 class Fase(str, Enum):
@@ -42,13 +69,16 @@ class Fase(str, Enum):
     RESULTADO = "resultado"
     CAZA = "caza"
     DESENMASCARADO = "desenmascarado"
+    FINAL = "final"
 
 
 ORDEN = list(Fase)
+FASES_VOTO = {Fase.VOTO1, Fase.VOTO2, Fase.CAZA}
+FASES_DEBATE = {Fase.REVELACION, Fase.RESULTADO}
 
 
 def fase_alcanzada(actual: Fase, objetivo: Fase) -> bool:
-    """True si `actual` está en `objetivo` o después dentro del flujo."""
+    """True si `actual` está en `objetivo` o después dentro de una ronda."""
     return ORDEN.index(actual) >= ORDEN.index(objetivo)
 
 
@@ -58,6 +88,16 @@ class Jugador:
     nombre: str
     puntos: int = 0
     conectado: bool = True
+    # estadísticas para los títulos del final
+    cambios: int = 0         # veces que cambió de opinión en el segundo voto
+    con_mayoria: int = 0
+    con_minoria: int = 0
+    escapes: int = 0         # veces que fue infiltrado y no le pillaron
+    cazas: int = 0           # veces que señaló bien al infiltrado
+
+    def reset_estadisticas(self) -> None:
+        self.puntos = self.cambios = self.con_mayoria = self.con_minoria = 0
+        self.escapes = self.cazas = 0
 
 
 @dataclass
@@ -66,14 +106,15 @@ class Ronda:
     categoria: str
     pregunta: str
     opciones: list[str]
+    origen: str = "bateria"                                   # "bateria" | "ia"
     voto1: dict[str, int] = field(default_factory=dict)      # id_jugador -> índice de opción
     voto2: dict[str, int] = field(default_factory=dict)
-    infiltrado: str | None = None                             # id del infiltrado (si lo hay)
-    opcion_infiltrado: int | None = None                      # opción que debe defender
+    infiltrado: str | None = None
+    opcion_infiltrado: int | None = None
     sospechas: dict[str, str] = field(default_factory=dict)   # quien_vota -> id_sospechoso
     regla: str | None = None              # "ia" | "minoria" | "dividido"
     opcion_mayoritaria: int | None = None
-    defensores: list[str] = field(default_factory=list)       # ids que deben defenderse
+    defensores: list[str] = field(default_factory=list)
     contraargumento: str | None = None
     ia_pensando: bool = False
     pillado: bool | None = None
@@ -85,11 +126,15 @@ class Juego:
             raise ValueError("No hay preguntas cargadas")
         self.preguntas = preguntas
         self.rng = rng or random.Random()
+        self.ajustes = Ajustes()
         self.jugadores: dict[str, Jugador] = {}
         self.fase = Fase.LOBBY
         self.ronda: Ronda | None = None
         self.numero_ronda = 0
-        self._mazo: list[dict] = []
+        self.fin_fase: float | None = None    # instante (time.time()) en que acaba la fase
+        self.cola_ia: list[dict] = []         # preguntas generadas por la IA esperando turno
+        self._cerrando = False                # ya votaron todos: cuenta atrás corta en marcha
+        self._usadas: set[str] = set()
         self._ultima_tuvo_infiltrado = False
         self._antes_de_esta_ronda = False
 
@@ -124,70 +169,151 @@ class Juego:
         j = self.jugadores.get(jid or "")
         return j.nombre if j else "(se fue)"
 
+    # ------------------------------------------------------------------ ajustes
+    def cambiar_ajustes(self, cambios: dict) -> None:
+        for clave, valor in cambios.items():
+            permitidos = OPCIONES_AJUSTES.get(clave)
+            if permitidos is None:
+                continue
+            if clave == "preguntas_ia":
+                valor = bool(valor)
+            else:
+                try:
+                    valor = int(valor)
+                except (TypeError, ValueError):
+                    continue
+            if valor in permitidos:
+                if clave == "picante" and valor != self.ajustes.picante:
+                    self.cola_ia.clear()   # las generadas eran para otro nivel
+                setattr(self.ajustes, clave, valor)
+
     # ------------------------------------------------------------------ flujo
-    def avanzar(self) -> str | None:
+    def _entrar(self, fase: Fase, ahora: float) -> None:
+        """Cambia de fase y pone en marcha su reloj (si lo tiene)."""
+        self.fase = fase
+        self._cerrando = False
+        if fase in FASES_VOTO:
+            dur = self.ajustes.tiempo_voto
+        elif fase in FASES_DEBATE:
+            dur = self.ajustes.tiempo_debate
+        elif fase == Fase.DESENMASCARADO and self.ajustes.tiempo_voto:
+            dur = TIEMPO_DESENMASCARADO
+        else:
+            dur = 0
+        self.fin_fase = ahora + dur if dur else None
+
+    def avanzar(self, ahora: float | None = None) -> str | None:
         """
         Pasa a la siguiente fase. Devuelve un "evento" para el servidor:
           - "pedir_ia": hay que pedir un contraargumento a la IA
           - "sin_jugadores": no se puede empezar
           - None: nada especial
         """
+        ahora = time.time() if ahora is None else ahora
         f = self.fase
         if f in (Fase.LOBBY, Fase.DESENMASCARADO):
-            if not self.activos():
-                return "sin_jugadores"
-            self._nueva_ronda()
-            self.fase = Fase.VOTO1
-        elif f == Fase.VOTO1:
-            self.fase = Fase.REVELACION
+            return self._siguiente_ronda(ahora)
+        if f == Fase.VOTO1:
+            self._entrar(Fase.REVELACION, ahora)
         elif f == Fase.REVELACION:
-            self.fase = Fase.VOTO2
+            self._entrar(Fase.VOTO2, ahora)
         elif f == Fase.VOTO2:
-            self.fase = Fase.RESULTADO
+            self._entrar(Fase.RESULTADO, ahora)
             self._aplicar_regla()
             if self.ronda and self.ronda.regla == "ia":
                 return "pedir_ia"
         elif f == Fase.RESULTADO:
             if self.ronda and self.ronda.infiltrado:
-                self.fase = Fase.CAZA
+                self._entrar(Fase.CAZA, ahora)
             else:
-                if not self.activos():
-                    return "sin_jugadores"
-                self._nueva_ronda()
-                self.fase = Fase.VOTO1
+                return self._siguiente_ronda(ahora)
         elif f == Fase.CAZA:
             self._resolver_caza()
-            self.fase = Fase.DESENMASCARADO
+            self._entrar(Fase.DESENMASCARADO, ahora)
+        elif f == Fase.FINAL:
+            self.reiniciar()
         return None
 
-    def saltar_pregunta(self) -> None:
+    def tick(self, ahora: float | None = None) -> str | None:
+        """
+        Lo llama el servidor cada medio segundo. Devuelve:
+          None (nada cambió), "cambio" (hay que redibujar) o "pedir_ia".
+        """
+        ahora = time.time() if ahora is None else ahora
+        if self.fase in FASES_VOTO and not self._cerrando and self._todos_han_votado():
+            self._cerrando = True
+            limite = ahora + GRACIA_TODOS_VOTARON
+            if self.fin_fase is None or self.fin_fase > limite:
+                self.fin_fase = limite
+            return "cambio"
+        if self.fin_fase is not None and ahora >= self.fin_fase:
+            return self.avanzar(ahora) or "cambio"
+        return None
+
+    def _todos_han_votado(self) -> bool:
+        r = self.ronda
+        activos = self.activos()
+        if not r or not activos:
+            return False
+        votos = {Fase.VOTO1: r.voto1, Fase.VOTO2: r.voto2, Fase.CAZA: r.sospechas}[self.fase]
+        return all(j.id in votos for j in activos)
+
+    def _siguiente_ronda(self, ahora: float) -> str | None:
+        if not self.activos():
+            self.fin_fase = None
+            return "sin_jugadores"
+        if self.ajustes.rondas and self.numero_ronda >= self.ajustes.rondas:
+            self._entrar(Fase.FINAL, ahora)
+            return None
+        self._nueva_ronda()
+        self._entrar(Fase.VOTO1, ahora)
+        return None
+
+    def saltar_pregunta(self, ahora: float | None = None) -> None:
         """Cambia la pregunta actual (solo durante el primer voto)."""
         if self.fase == Fase.VOTO1 and self.ronda:
             self.numero_ronda -= 1
             self._ultima_tuvo_infiltrado = self._antes_de_esta_ronda
             self._nueva_ronda()
+            self._entrar(Fase.VOTO1, time.time() if ahora is None else ahora)
 
     def reiniciar(self) -> None:
         """Vuelve al lobby manteniendo a los jugadores, con puntos a cero."""
         for j in self.jugadores.values():
-            j.puntos = 0
+            j.reset_estadisticas()
         self.fase = Fase.LOBBY
         self.ronda = None
         self.numero_ronda = 0
+        self.fin_fase = None
+        self._cerrando = False
         self._ultima_tuvo_infiltrado = False
 
+    # ------------------------------------------------------------------ preguntas
+    @staticmethod
+    def clave(p: dict) -> str:
+        """Identifica una pregunta (los dilemas comparten texto, así que usamos también las opciones)."""
+        return p["pregunta"] + " | " + " / ".join(p.get("opciones") or [])
+
+    def _candidatas(self) -> list[dict]:
+        n = len(self.activos())
+        return [p for p in self.preguntas
+                if p.get("picante", 2) <= self.ajustes.picante
+                and not (p.get("categoria") == "quien" and n < 2)]
+
     def _robar_pregunta(self) -> dict:
-        n_activos = len(self.activos())
-        for _ in range(len(self.preguntas) * 2):
-            if not self._mazo:
-                self._mazo = self.preguntas[:]
-                self.rng.shuffle(self._mazo)
-            p = self._mazo.pop()
-            # "¿Quién es más probable…?" necesita al menos 2 jugadores
-            if p.get("categoria") == "quien" and n_activos < 2:
-                continue
-            return p
-        return next(p for p in self.preguntas if p.get("categoria") != "quien")
+        if self.ajustes.preguntas_ia and self.cola_ia and self.rng.random() < PROB_PREGUNTA_IA:
+            p = self.cola_ia.pop(0)
+            if not (p.get("categoria") == "quien" and len(self.activos()) < 2):
+                return p
+        candidatas = [p for p in self._candidatas() if self.clave(p) not in self._usadas]
+        if not candidatas:                 # se acabaron: empezamos de nuevo el mazo
+            self._usadas.clear()
+            candidatas = self._candidatas()
+        if not candidatas:
+            candidatas = [p for p in self.preguntas if p.get("categoria") != "quien"]
+        p = self.rng.choice(candidatas)
+        self._usadas.add(self.clave(p))
+        return p
 
     def _nueva_ronda(self) -> None:
         p = self._robar_pregunta()
@@ -197,7 +323,7 @@ class Juego:
             opciones = list(p["opciones"])
         self.numero_ronda += 1
         r = Ronda(numero=self.numero_ronda, categoria=p.get("categoria", "general"),
-                  pregunta=p["pregunta"], opciones=opciones)
+                  pregunta=p["pregunta"], opciones=opciones, origen=p.get("origen", "bateria"))
 
         self._antes_de_esta_ronda = self._ultima_tuvo_infiltrado
         activos = self.activos()
@@ -234,7 +360,12 @@ class Juego:
         r = self.ronda
         if not r:
             return
-        votos = r.voto2 or r.voto1   # si nadie votó otra vez, usamos el primer voto
+        # estadística "la veleta": quién cambió de opinión
+        for jid, op in r.voto2.items():
+            if jid in r.voto1 and r.voto1[jid] != op and jid in self.jugadores:
+                self.jugadores[jid].cambios += 1
+
+        votos = {**r.voto1, **r.voto2}   # el segundo voto manda; si no votó otra vez, vale el primero
         if not votos:
             r.regla = None
             return
@@ -243,6 +374,14 @@ class Juego:
         empate = len(conteo) > 1 and conteo[1][1] == top_n
         cuota = top_n / len(votos)
         r.opcion_mayoritaria = top_opcion
+
+        if not empate:
+            for jid, op in votos.items():
+                if jid in self.jugadores:
+                    if op == top_opcion:
+                        self.jugadores[jid].con_mayoria += 1
+                    else:
+                        self.jugadores[jid].con_minoria += 1
 
         if cuota >= UMBRAL_IA and not empate:
             r.regla = "ia"
@@ -284,10 +423,48 @@ class Juego:
             for quien, sospechoso in r.sospechas.items():
                 if sospechoso == r.infiltrado and quien in self.jugadores:
                     self.jugadores[quien].puntos += PUNTOS_CAZADOR
+                    self.jugadores[quien].cazas += 1
         elif r.infiltrado in self.jugadores:
             self.jugadores[r.infiltrado].puntos += PUNTOS_INFILTRADO_LIBRE
+            self.jugadores[r.infiltrado].escapes += 1
+
+    # ------------------------------------------------------------------ final
+    def titulos(self) -> list[dict]:
+        """Títulos divertidos para el final. Solo se dan si alguien los merece (> 0)."""
+        defs = [
+            ("cambios", "🌪️ La veleta", "cambió de opinión {n} veces"),
+            ("con_minoria", "🦄 A contracorriente", "votó con la minoría {n} veces"),
+            ("con_mayoria", "🐑 Del rebaño", "votó con la mayoría {n} veces"),
+            ("escapes", "🕵️ Infiltrado perfecto", "se libró {n} veces"),
+            ("cazas", "🔎 Detective", "pilló al infiltrado {n} veces"),
+        ]
+        res = []
+        for attr, titulo, detalle in defs:
+            mejor = max(self.jugadores.values(), key=lambda j: getattr(j, attr), default=None)
+            if mejor and getattr(mejor, attr) > 0:
+                res.append({"titulo": titulo, "nombre": mejor.nombre, "id": mejor.id,
+                            "detalle": detalle.format(n=getattr(mejor, attr))})
+        return res
+
+    def podio(self) -> list[dict]:
+        orden = sorted(self.jugadores.values(), key=lambda j: -j.puntos)
+        res, puesto, anterior = [], 0, None
+        for i, j in enumerate(orden):
+            if j.puntos != anterior:
+                puesto, anterior = i + 1, j.puntos
+            res.append({"id": j.id, "nombre": j.nombre, "puntos": j.puntos, "puesto": puesto})
+        return res
 
     # ------------------------------------------------------------------ vistas (lo que se envía)
+    def _comun(self) -> dict:
+        return {
+            "tipo": "estado", "fase": self.fase.value,
+            "ajustes": asdict(self.ajustes),
+            "reloj": {"fin_ms": int(self.fin_fase * 1000) if self.fin_fase else None,
+                      "ahora_ms": int(time.time() * 1000)},
+            "rondas": {"actual": self.numero_ronda, "total": self.ajustes.rondas},
+        }
+
     def _resultados(self, votos: dict[str, int]) -> list[dict]:
         r = self.ronda
         assert r
@@ -301,19 +478,23 @@ class Juego:
 
     def vista_pantalla(self) -> dict:
         """Lo que ve el portátil. Nunca revela al infiltrado antes de tiempo."""
-        v = {"tipo": "estado", "vista": "pantalla", "fase": self.fase.value,
+        v = {**self._comun(), "vista": "pantalla", "opciones_ajustes": OPCIONES_AJUSTES,
              "jugadores": self._jugadores_publico(), "ronda": None}
+        if self.fase == Fase.FINAL:
+            v["final"] = {"podio": self.podio(), "titulos": self.titulos()}
+            return v
         r = self.ronda
         if not r or self.fase == Fase.LOBBY:
             return v
         f = self.fase
         votos_fase = r.voto2 if f == Fase.VOTO2 else r.voto1
         d = {"numero": r.numero, "categoria": r.categoria, "pregunta": r.pregunta,
-             "opciones": r.opciones, "votados": len(votos_fase), "total": len(self.activos())}
+             "opciones": r.opciones, "origen": r.origen,
+             "votados": len(votos_fase), "total": len(self.activos())}
         if fase_alcanzada(f, Fase.REVELACION):
             d["resultados1"] = self._resultados(r.voto1)
         if fase_alcanzada(f, Fase.RESULTADO):
-            d["resultados2"] = self._resultados(r.voto2 or r.voto1)
+            d["resultados2"] = self._resultados({**r.voto1, **r.voto2})
             d["cambios"] = [{"nombre": self.nombre(jid), "de": r.opciones[r.voto1[jid]],
                              "a": r.opciones[op]}
                             for jid, op in r.voto2.items() if jid in r.voto1 and r.voto1[jid] != op]
@@ -336,8 +517,14 @@ class Juego:
         j = self.jugadores.get(jid)
         if not j:
             return {"tipo": "expulsado"}
-        v = {"tipo": "estado", "vista": "jugador", "fase": self.fase.value,
+        v = {**self._comun(), "vista": "jugador",
              "yo": {"id": j.id, "nombre": j.nombre, "puntos": j.puntos}, "ronda": None}
+        if self.fase == Fase.FINAL:
+            podio = self.podio()
+            mio = next((p for p in podio if p["id"] == jid), None)
+            v["final"] = {"puesto": mio["puesto"] if mio else None, "total": len(podio),
+                          "titulos": [t for t in self.titulos() if t["id"] == jid]}
+            return v
         r = self.ronda
         if not r or self.fase == Fase.LOBBY:
             return v

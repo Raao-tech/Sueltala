@@ -2,9 +2,11 @@
 
 const CATEGORIAS = {
   hipotetica: { emoji: "🌀", nombre: "Hipotética", color: "#7c5cff" },
+  dilema: { emoji: "🤔", nombre: "¿Qué prefieres?", color: "#4ea8ff" },
   incomoda: { emoji: "🔥", nombre: "Incómoda", color: "#ff5c5c" },
   polemica: { emoji: "⚖️", nombre: "Polémica", color: "#ffb020" },
   existencial: { emoji: "🧠", nombre: "Existencial", color: "#2ec4b6" },
+  uni: { emoji: "🎓", nombre: "Vida uni", color: "#9be564" },
   quien: { emoji: "👉", nombre: "¿Quién es más probable?", color: "#ff7ac6" },
   general: { emoji: "💬", nombre: "Pregunta", color: "#8a8a8a" },
 };
@@ -17,10 +19,50 @@ function esc(texto) {
   })[c]);
 }
 
-function chipCategoria(cat) {
+function chipCategoria(cat, origen) {
   const c = CATEGORIAS[cat] || CATEGORIAS.general;
-  return `<span class="chip" style="background:${c.color}">${c.emoji} ${esc(c.nombre)}</span>`;
+  const ia = origen === "ia" ? ` <span class="chip" style="background:#e9e4ff">✨ IA</span>` : "";
+  return `<span class="chip" style="background:${c.color}">${c.emoji} ${esc(c.nombre)}</span>${ia}`;
 }
+
+// Qué gato sale en cada momento (static/img/gato_*.svg)
+function gatoPara(estado) {
+  const f = estado.fase;
+  const r = estado.ronda || {};
+  if (f === "lobby") return "hola";
+  if (f === "voto1" || f === "voto2") return "pensando";
+  if (f === "revelacion") return "sorpresa";
+  if (f === "resultado") return r.regla === "ia" ? "robot" : r.regla === "minoria" ? "micro" : "sorpresa";
+  if (f === "caza" || f === "desenmascarado") return "espia";
+  if (f === "final") return "corona";
+  return "dormido";
+}
+
+// ---------- Reloj: el servidor manda cuándo acaba la fase; aquí solo se pinta la cuenta atrás.
+let _relojFin = null;
+let _relojDesfase = 0;   // diferencia entre el reloj del servidor y el del dispositivo
+
+function actualizarReloj(reloj) {
+  _relojFin = reloj && reloj.fin_ms ? reloj.fin_ms : null;
+  _relojDesfase = reloj ? reloj.ahora_ms - Date.now() : 0;
+  pintarReloj();
+}
+
+function segundosRestantes() {
+  if (!_relojFin) return null;
+  return Math.max(0, Math.ceil((_relojFin - (Date.now() + _relojDesfase)) / 1000));
+}
+
+function pintarReloj() {
+  const s = segundosRestantes();
+  document.querySelectorAll("[data-reloj]").forEach((el) => {
+    if (s === null) { el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    el.classList.toggle("urgente", s <= 5);
+  });
+}
+setInterval(pintarReloj, 250);
 
 /**
  * Abre un WebSocket que se reconecta solo si se cae.

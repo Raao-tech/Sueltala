@@ -43,6 +43,7 @@ function alMensaje(datos) {
     conexion = null;
   } else if (datos.tipo === "estado") {
     estado = datos;
+    actualizarReloj(datos.reloj);
     pintar();
   }
 }
@@ -52,11 +53,26 @@ const enviar = (obj) => conexion && conexion.enviar(obj);
 function pintar() {
   const f = estado.fase;
   const r = estado.ronda;
-  let html = `<div class="cabecera-movil"><span>${esc(estado.yo.nombre)}</span><span>${estado.yo.puntos} pts</span></div>`;
+  const cab = `<div class="cabecera-movil"><span>${esc(estado.yo.nombre)}</span>
+                <span class="reloj" data-reloj hidden style="font-size:1.1em"></span><span>${estado.yo.puntos} pts</span></div>
+               <img class="gato-movil" src="/static/img/gato_${gatoPara(estado)}.svg" alt="">`;
+  let html = cab;
+
+  if (f === "final" && estado.final) {
+    const fin = estado.final;
+    const medalla = { 1: "🥇", 2: "🥈", 3: "🥉" }[fin.puesto] || "🏁";
+    html += `<h1>${medalla} Has quedado ${fin.puesto}º de ${fin.total}</h1>
+             ${fin.titulos.map((t) => `<p class="aviso"><b>${esc(t.titulo)}</b><br>${esc(t.detalle)}</p>`).join("")}
+             <p class="suave">Mira el podio en la pantalla.</p>`;
+    app.innerHTML = html;
+    pintarReloj();
+    return;
+  }
 
   if (f === "lobby" || !r) {
     html += `<h1>Estás dentro 🙌</h1><p class="aviso">Espera a que empiece la partida en la pantalla.</p>`;
     app.innerHTML = html;
+    pintarReloj();
     return;
   }
 
@@ -82,7 +98,7 @@ function pintar() {
       ? `<p class="aviso fuerte">🎤 ¡Te toca defenderte!</p>`
       : `<p class="aviso">Mira la pantalla.</p>`;
   } else if (f === "caza") {
-    html = `<div class="cabecera-movil"><span>${esc(estado.yo.nombre)}</span><span>${estado.yo.puntos} pts</span></div>
+    html = `${cab}
             <h1>🕵️ ¿Quién era el infiltrado?</h1>
             ${r.soy_infiltrado ? `<p class="secreto">Eras tú 😈. Disimula y vota a otro.</p>` : ""}`;
     html += r.candidatos.map((c) => `
@@ -96,6 +112,7 @@ function pintar() {
   }
 
   app.innerHTML = html;
+  pintarReloj();
   app.querySelectorAll("[data-op]").forEach((b) => {
     b.onclick = () => enviar({ tipo: "votar", opcion: Number(b.dataset.op) });
   });

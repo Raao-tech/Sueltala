@@ -1,36 +1,1226 @@
 [
-  {"categoria": "hipotetica", "pregunta": "Tienes que eliminar una de estas cosas del mundo para siempre. ¿Cuál?", "opciones": ["La música", "Internet", "El café", "Los abrazos"]},
-  {"categoria": "hipotetica", "pregunta": "Te ofrecen 1 millón de euros, pero con una condición. ¿Cuál aceptas?", "opciones": ["No usar el móvil durante 5 años", "Vivir 5 años en un pueblo de 200 habitantes", "Que tus padres lean todos tus chats", "Ninguna, no vendo mi alma"]},
-  {"categoria": "hipotetica", "pregunta": "Puedes borrar un recuerdo para siempre. ¿Lo harías?", "opciones": ["Sí, tengo uno clarísimo", "No, todo me ha hecho quien soy", "Solo si pudiera recuperarlo"]},
-  {"categoria": "hipotetica", "pregunta": "Vivir 200 años, pero…", "opciones": ["Siempre en la misma ciudad", "Sin poder enamorarte", "Sabiendo el día exacto de tu muerte", "Prefiero vivir lo normal"]},
-  {"categoria": "hipotetica", "pregunta": "Mañana despiertas con un superpoder, pero todo el mundo lo sabe. ¿Cuál eliges?", "opciones": ["Leer mentes", "Ser invisible", "Volar", "Pausar el tiempo"]},
-  {"categoria": "hipotetica", "pregunta": "Puedes saber una verdad absoluta. ¿Cuál?", "opciones": ["Si hay algo después de morir", "Qué piensa de verdad de ti tu mejor amigo", "Cuándo vas a morir", "Prefiero no saber nada"]},
-
-  {"categoria": "incomoda", "pregunta": "¿Mirarías el móvil de tu pareja si tuvieras la oportunidad y nadie se enterara?", "opciones": ["Sí, sin dudarlo", "Solo si sospechara algo", "Nunca"]},
-  {"categoria": "incomoda", "pregunta": "¿Volverías con tu ex por 10.000 €? (mínimo un año)", "opciones": ["Sí, el dinero es el dinero", "Depende de qué ex", "Ni por un millón"]},
-  {"categoria": "incomoda", "pregunta": "¿Qué es peor que te pillen?", "opciones": ["Stalkeando a tu ex", "Hablando mal de un amigo", "Llorando con una peli infantil", "Cantando solo en el baño"]},
-  {"categoria": "incomoda", "pregunta": "Tu mejor amigo empieza a salir con alguien que te cae fatal. ¿Qué haces?", "opciones": ["Se lo digo a la cara", "Me callo y sonrío", "Me alejo poco a poco", "Intento que me caiga bien"]},
-  {"categoria": "incomoda", "pregunta": "¿Contarías un secreto grave de un amigo si eso salvara a otro amigo de un problema?", "opciones": ["Sí", "No, un secreto es un secreto", "Depende de quién sea más amigo"]},
-  {"categoria": "incomoda", "pregunta": "¿Qué te da más vergüenza que vea tu familia?", "opciones": ["Tu historial de búsqueda", "Tus audios de WhatsApp", "Tu cuenta bancaria", "Tus fotos de hace 5 años"]},
-
-  {"categoria": "polemica", "pregunta": "¿Está bien mentir en una entrevista de trabajo?", "opciones": ["Sí, todo el mundo lo hace", "Exagerar sí, mentir no", "Nunca"]},
-  {"categoria": "polemica", "pregunta": "¿El esfuerzo está sobrevalorado?", "opciones": ["Sí, manda la suerte y los contactos", "No, el esfuerzo siempre se nota", "Depende de dónde hayas nacido"]},
-  {"categoria": "polemica", "pregunta": "¿Copiar en un examen es tan grave como dicen?", "opciones": ["Es robar al resto", "Es sobrevivir al sistema", "Grave solo si te pillan"]},
-  {"categoria": "polemica", "pregunta": "¿Debería ser obligatorio aprobar un examen para poder votar?", "opciones": ["Sí", "No, votar es un derecho", "Solo un examen muy básico"]},
-  {"categoria": "polemica", "pregunta": "¿La IA va a dejar sin trabajo a los ingenieros informáticos?", "opciones": ["Sí, estamos estudiando para nada", "Solo a los mediocres", "No, cambiará el trabajo pero no lo quitará"]},
-  {"categoria": "polemica", "pregunta": "¿Es moralmente aceptable comer carne en 2026?", "opciones": ["Sí, sin problema", "Sí, pero menos", "No"]},
-  {"categoria": "polemica", "pregunta": "¿Ser influencer es un trabajo de verdad?", "opciones": ["Sí, y de los difíciles", "Es un trabajo, pero no un oficio", "No"]},
-
-  {"categoria": "existencial", "pregunta": "¿Preferirías una vida feliz pero olvidada o una difícil pero recordada?", "opciones": ["Feliz y olvidada", "Difícil y recordada"]},
-  {"categoria": "existencial", "pregunta": "¿Somos libres de verdad?", "opciones": ["Sí, decidimos nosotros", "No, todo está determinado", "Un poco de cada"]},
-  {"categoria": "existencial", "pregunta": "¿Qué da más sentido a la vida?", "opciones": ["El amor", "Crear algo propio", "Ayudar a otros", "Nada, se lo damos nosotros"]},
-  {"categoria": "existencial", "pregunta": "Si pudieras subir tu mente a un ordenador y vivir para siempre, ¿lo harías?", "opciones": ["Sí", "No, eso ya no sería yo", "Solo cuando fuera muy mayor"]},
-  {"categoria": "existencial", "pregunta": "¿El dinero da la felicidad?", "opciones": ["Sí", "No", "No, pero ayuda muchísimo"]},
-
-  {"categoria": "quien", "pregunta": "¿Quién es más probable que acabe siendo millonario y no avise a nadie?", "opciones": null},
-  {"categoria": "quien", "pregunta": "¿Quién es más probable que llore viendo una peli de Pixar?", "opciones": null},
-  {"categoria": "quien", "pregunta": "¿Quién es más probable que se una a una secta sin darse cuenta?", "opciones": null},
-  {"categoria": "quien", "pregunta": "¿Quién es más probable que suspenda una asignatura por no presentarse al examen?", "opciones": null},
-  {"categoria": "quien", "pregunta": "¿Quién es más probable que sobreviva a un apocalipsis zombi?", "opciones": null},
-  {"categoria": "quien", "pregunta": "¿Quién es más probable que vuelva con su ex?", "opciones": null}
+ {
+  "categoria": "hipotetica",
+  "picante": 1,
+  "pregunta": "Mañana despiertas con un superpoder, pero todo el mundo lo sabe. ¿Cuál eliges?",
+  "opciones": [
+   "Leer mentes",
+   "Ser invisible",
+   "Volar",
+   "Parar el tiempo"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 1,
+  "pregunta": "Puedes viajar en el tiempo una sola vez y sin billete de vuelta. ¿Adónde vas?",
+  "opciones": [
+   "Al pasado, a otra época",
+   "200 años al futuro",
+   "Me quedo aquí"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 1,
+  "pregunta": "Tienes que eliminar una de estas cosas del mundo para siempre. ¿Cuál?",
+  "opciones": [
+   "La música",
+   "Internet",
+   "El café",
+   "Los abrazos"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 2,
+  "pregunta": "Te ofrecen 1 millón de euros, pero con una condición. ¿Cuál aceptas?",
+  "opciones": [
+   "5 años sin móvil",
+   "5 años en un pueblo de 200 habitantes",
+   "Que tus padres lean todos tus chats",
+   "Ninguna, no vendo mi alma"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 1,
+  "pregunta": "Puedes saber una verdad absoluta. ¿Cuál?",
+  "opciones": [
+   "Si hay algo después de morir",
+   "Qué piensan de verdad de ti tus amigos",
+   "Cuándo vas a morir",
+   "Prefiero no saber nada"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 1,
+  "pregunta": "Te regalan 5 años viviendo gratis en cualquier ciudad del mundo, pero sin volver a España en ese tiempo.",
+  "opciones": [
+   "Acepto ya",
+   "Solo si me llevo a alguien",
+   "Ni loco"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 2,
+  "pregunta": "Puedes borrar un recuerdo para siempre. ¿Lo harías?",
+  "opciones": [
+   "Sí, tengo uno clarísimo",
+   "No, todo me ha hecho quien soy",
+   "Solo si pudiera recuperarlo"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 1,
+  "pregunta": "Te conviertes una semana en el profesor de tu asignatura más difícil. ¿Qué haces?",
+  "opciones": [
+   "Apruebo a todo el mundo",
+   "Pongo el examen más difícil de la historia",
+   "Dimito el primer día"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 2,
+  "pregunta": "Puedes ver el historial de búsqueda de una persona de esta clase. ¿Lo miras?",
+  "opciones": [
+   "Sí, sin dudar",
+   "Solo el de alguien concreto",
+   "No quiero saberlo"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 1,
+  "pregunta": "Se acaba internet en todo el mundo durante un año. ¿Cómo te pilla?",
+  "opciones": [
+   "Me adapto feliz",
+   "Entro en crisis",
+   "Monto un negocio con ello"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 2,
+  "pregunta": "Te ofrecen hacerte famoso mañana, pero por algo vergonzoso.",
+  "opciones": [
+   "Acepto, la fama es la fama",
+   "Depende de cuánto paguen",
+   "Prefiero el anonimato"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 1,
+  "pregunta": "Puedes hablar con un solo tipo de animal el resto de tu vida. ¿Cuál?",
+  "opciones": [
+   "Gatos",
+   "Perros",
+   "Cuervos",
+   "Pulpos"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 1,
+  "pregunta": "Te ofrecen ir a Marte, sin billete de vuelta.",
+  "opciones": [
+   "Voy, alguien tiene que ser el primero",
+   "Ni loco, me quedo en la Tierra",
+   "Iría con 70 años"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 3,
+  "pregunta": "Puedes intercambiar tu vida con alguien de esta sala durante un mes.",
+  "opciones": [
+   "Sí, y sé con quién",
+   "Con nadie, estoy bien así",
+   "Solo para cotillear"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 2,
+  "pregunta": "Aparece un botón: si lo pulsas ganas 10.000 €, pero un desconocido al otro lado del mundo pierde 10.000 €.",
+  "opciones": [
+   "Lo pulso",
+   "No lo pulso",
+   "Lo pulso y dono la mitad"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 1,
+  "pregunta": "Te toca la lotería: 5 millones. ¿Qué es lo primero que haces?",
+  "opciones": [
+   "Dejo la carrera",
+   "Invierto y sigo igual",
+   "Me compro un piso en Madrid",
+   "No se lo cuento a nadie"
+  ]
+ },
+ {
+  "categoria": "hipotetica",
+  "picante": 2,
+  "pregunta": "Un desconocido te ofrece 500 € por leer en voz alta tu último chat. ¿Aceptas?",
+  "opciones": [
+   "Sí, no tengo nada que esconder",
+   "Depende del chat",
+   "Ni por 5.000 €"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Hablar todos los idiomas del mundo",
+   "Tocar todos los instrumentos"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Deshacer los últimos 10 segundos cuando quieras",
+   "Pausar el mundo 10 minutos al día"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Ser el último de la clase en Harvard",
+   "Ser el primero de la clase en la UAM"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Vivir sin música",
+   "Vivir sin series ni pelis"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "5 amigos íntimos",
+   "100 colegas pero nadie íntimo"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "3.000 € en un trabajo que odias",
+   "1.200 € en uno que te encanta"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Dormir 4 horas y no estar cansado",
+   "Comer lo que quieras sin engordar"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Vivir 100 años en Madrid",
+   "Vivir 60 años viajando por el mundo"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Teletrabajar siempre",
+   "Ir siempre a la oficina con tus amigos"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Contra qué prefieres pelear?",
+  "opciones": [
+   "Un pato del tamaño de un caballo",
+   "100 caballos del tamaño de un pato"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 1,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Saber siempre cuándo te mienten",
+   "Que nunca te pillen cuando mientes"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 2,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Que lean tus chats en voz alta en clase",
+   "Que proyecten tu historial de búsqueda"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 2,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Saber cuándo vas a morir",
+   "Saber cómo vas a morir"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 2,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Que todos sepan lo que piensas de ellos",
+   "Saber lo que todos piensan de ti"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 2,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Ser muy guapo y poco listo",
+   "Ser muy listo y poco guapo"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 2,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Ganar la lotería y perder a tu mejor amigo",
+   "Seguir igual con tu mejor amigo"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 2,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Que tu crush vea tus fotos de hace 5 años",
+   "Que vea tu cara al despertar"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 3,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Ser infiel y que nunca se sepa",
+   "Que te sean infiel y enterarte"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 3,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Volver con tu ex",
+   "Estar soltero los próximos 5 años"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 3,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Que tus padres vean tu móvil entero",
+   "Que tu ex vea tu móvil entero"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 3,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Olvidarte tú de que existe tu madre",
+   "Que tu madre se olvide de que existes"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 3,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Que tu pareja sea muy celosa",
+   "Que le dé igual todo lo que hagas"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 1,
+  "pregunta": "¿Qué es peor que te pillen haciendo?",
+  "opciones": [
+   "Stalkeando a tu ex",
+   "Hablando mal de un amigo",
+   "Llorando con una peli infantil",
+   "Cantando solo en el baño"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 1,
+  "pregunta": "¿Qué te daría más vergüenza que viera tu familia?",
+  "opciones": [
+   "Tu historial de búsqueda",
+   "Tus audios de WhatsApp",
+   "Tu cuenta del banco",
+   "Tus fotos de hace 5 años"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 1,
+  "pregunta": "¿Cuál es tu placer culpable?",
+  "opciones": [
+   "Reguetón antiguo",
+   "Realities",
+   "Comida basura a las 3 de la mañana",
+   "Stalkear perfiles"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 1,
+  "pregunta": "¿Cuánto aguantarías sin mirar el móvil en un día libre?",
+  "opciones": [
+   "Menos de 1 hora",
+   "Unas horas",
+   "Todo el día sin problema"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "¿Mirarías el móvil de tu pareja si nadie se fuera a enterar?",
+  "opciones": [
+   "Sí",
+   "Solo si sospechara algo",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "¿Volverías con tu ex por 10.000 €? (mínimo un año)",
+  "opciones": [
+   "Sí, el dinero es el dinero",
+   "Depende de qué ex",
+   "Ni por un millón"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "Tu mejor amigo empieza a salir con alguien que te cae fatal. ¿Qué haces?",
+  "opciones": [
+   "Se lo digo a la cara",
+   "Me callo y sonrío",
+   "Me alejo poco a poco",
+   "Intento que me caiga bien"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "¿Contarías un secreto grave de un amigo si eso salvara a otro amigo de un problema?",
+  "opciones": [
+   "Sí",
+   "No, un secreto es un secreto",
+   "Depende de quién sea más amigo"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "Tu pareja te pide la contraseña del móvil.",
+  "opciones": [
+   "Se la doy sin problema",
+   "Solo si me da la suya",
+   "Nunca, cada uno su espacio"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "¿Le dirías a un amigo que su pareja le está siendo infiel?",
+  "opciones": [
+   "Sí, en cuanto lo sepa",
+   "Solo si tengo pruebas",
+   "No me meto"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "¿Cuál es tu red flag más grande?",
+  "opciones": [
+   "Contesto tarde a propósito",
+   "Stalkeo demasiado",
+   "Soy celoso",
+   "No tengo, soy perfecto"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "Te enteras de que hablan mal de ti en un grupo de WhatsApp.",
+  "opciones": [
+   "Les escribo directamente",
+   "Me hago el loco",
+   "Me salgo del grupo",
+   "Hablo mal de ellos también"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "Tu crush te deja en visto dos días. ¿Qué haces?",
+  "opciones": [
+   "Le vuelvo a escribir",
+   "Espero",
+   "Paso página",
+   "Subo una story con indirecta"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "¿Te has arrepentido de algo que publicaste en redes?",
+  "opciones": [
+   "Sí, y lo borré",
+   "Sí, y sigue ahí",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "Un amigo te debe 50 € y parece que se ha olvidado.",
+  "opciones": [
+   "Se lo recuerdo",
+   "Espero a que se acuerde",
+   "Lo doy por perdido"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 3,
+  "pregunta": "¿Has fingido que te caía bien alguien de este grupo?",
+  "opciones": [
+   "Sí, y sigo",
+   "Al principio sí",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 3,
+  "pregunta": "¿Saldrías con el ex de un amigo?",
+  "opciones": [
+   "Nunca",
+   "Si pasa tiempo y él lo sabe",
+   "Si hay química, lo demás da igual"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 3,
+  "pregunta": "¿Has mentido alguna vez para no quedar con alguien de esta clase?",
+  "opciones": [
+   "Sí",
+   "Alguna vez",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 3,
+  "pregunta": "¿Perdonarías una infidelidad?",
+  "opciones": [
+   "Sí",
+   "Depende de cómo fue",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 3,
+  "pregunta": "¿Has tenido algo con alguien que le gustaba a un amigo tuyo?",
+  "opciones": [
+   "Sí",
+   "Casi",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 3,
+  "pregunta": "¿Contarías un secreto de alguien de este grupo por 1.000 €?",
+  "opciones": [
+   "Sí",
+   "Depende del secreto",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 3,
+  "pregunta": "¿Alguna vez has dejado a alguien (o te han dejado) por mensaje?",
+  "opciones": [
+   "Lo he hecho yo",
+   "Me lo han hecho",
+   "Las dos cosas",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 1,
+  "pregunta": "¿La tortilla de patatas, con o sin cebolla?",
+  "opciones": [
+   "Con cebolla",
+   "Sin cebolla",
+   "Las dos valen"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 1,
+  "pregunta": "¿Piña en la pizza?",
+  "opciones": [
+   "Una delicia",
+   "Un crimen",
+   "Me da igual"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 1,
+  "pregunta": "¿Ser influencer es un trabajo de verdad?",
+  "opciones": [
+   "Sí, y de los difíciles",
+   "Es un trabajo, pero no un oficio",
+   "No"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 1,
+  "pregunta": "¿Hay que dejar propina en España?",
+  "opciones": [
+   "Sí, siempre",
+   "Solo si te atienden muy bien",
+   "No, el sueldo lo paga el dueño"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 1,
+  "pregunta": "¿Es mejor ser honesto aunque hagas daño?",
+  "opciones": [
+   "Siempre",
+   "Depende",
+   "La mentira piadosa salva amistades"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿Está bien mentir en una entrevista de trabajo?",
+  "opciones": [
+   "Sí, todo el mundo lo hace",
+   "Exagerar sí, mentir no",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿El esfuerzo está sobrevalorado?",
+  "opciones": [
+   "Sí, mandan la suerte y los contactos",
+   "No, el esfuerzo siempre se nota",
+   "Depende de dónde hayas nacido"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿Copiar en un examen es tan grave como dicen?",
+  "opciones": [
+   "Es robar al resto",
+   "Es sobrevivir al sistema",
+   "Solo es grave si te pillan"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿La IA va a dejar sin trabajo a los ingenieros informáticos?",
+  "opciones": [
+   "Sí, estudiamos para nada",
+   "Solo a los mediocres",
+   "Cambiará el trabajo, no lo quitará"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿Es moralmente aceptable comer carne hoy en día?",
+  "opciones": [
+   "Sí, sin problema",
+   "Sí, pero menos",
+   "No"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿Debería ser gratis la universidad pública para todos?",
+  "opciones": [
+   "Sí, para todos",
+   "Solo para quien saque buenas notas",
+   "No, algo hay que pagar"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿Está bien piratear series y pelis?",
+  "opciones": [
+   "Sí, sin problema",
+   "Solo si no está disponible aquí",
+   "No, es robar"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿Se deberían prohibir los pisos turísticos en el centro de Madrid?",
+  "opciones": [
+   "Sí",
+   "Limitarlos mucho",
+   "No, cada uno con su piso"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿Deberían prohibirse los toros?",
+  "opciones": [
+   "Sí",
+   "No, es cultura",
+   "Sin que muera el toro"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿Está bien que los padres miren el móvil de sus hijos adolescentes?",
+  "opciones": [
+   "Sí",
+   "Solo si hay motivo",
+   "No"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 2,
+  "pregunta": "¿Deberían los famosos opinar de política?",
+  "opciones": [
+   "Sí, como cualquiera",
+   "Mejor que se callen",
+   "Depende del famoso"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 3,
+  "pregunta": "¿Debería haber un examen básico para poder votar?",
+  "opciones": [
+   "Sí",
+   "No, votar es un derecho",
+   "Solo un examen muy básico"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 3,
+  "pregunta": "¿Debería haber un límite máximo de riqueza por persona?",
+  "opciones": [
+   "Sí",
+   "No",
+   "No, pero más impuestos a los ricos"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 3,
+  "pregunta": "¿Debería volver el servicio militar obligatorio?",
+  "opciones": [
+   "Sí",
+   "Solo voluntario y bien pagado",
+   "No"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 3,
+  "pregunta": "¿Debería legalizarse el cannabis en España?",
+  "opciones": [
+   "Sí",
+   "Solo el medicinal",
+   "No"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 3,
+  "pregunta": "¿Las redes sociales deberían pedir DNI para registrarse?",
+  "opciones": [
+   "Sí",
+   "No, la privacidad es lo primero",
+   "Solo para menores"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 3,
+  "pregunta": "¿Hay carreras que no deberían estar en la universidad pública?",
+  "opciones": [
+   "Sí",
+   "No, todas aportan",
+   "Solo reduciría plazas"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 3,
+  "pregunta": "¿Se debería poder votar a los 16 años?",
+  "opciones": [
+   "Sí",
+   "No",
+   "Solo en elecciones municipales"
+  ]
+ },
+ {
+  "categoria": "polemica",
+  "picante": 3,
+  "pregunta": "¿Es egoísta tener hijos hoy en día?",
+  "opciones": [
+   "Sí",
+   "No",
+   "Depende de para qué"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 1,
+  "pregunta": "¿Preferirías una vida feliz pero olvidada o una difícil pero recordada?",
+  "opciones": [
+   "Feliz y olvidada",
+   "Difícil y recordada"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 1,
+  "pregunta": "¿Somos libres de verdad?",
+  "opciones": [
+   "Sí, decidimos nosotros",
+   "No, todo está determinado",
+   "Un poco de cada"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 1,
+  "pregunta": "¿Qué da más sentido a la vida?",
+  "opciones": [
+   "El amor",
+   "Crear algo propio",
+   "Ayudar a otros",
+   "Nada, se lo damos nosotros"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 1,
+  "pregunta": "Si pudieras subir tu mente a un ordenador y vivir para siempre, ¿lo harías?",
+  "opciones": [
+   "Sí",
+   "No, eso ya no sería yo",
+   "Solo cuando fuera muy mayor"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 1,
+  "pregunta": "¿El dinero da la felicidad?",
+  "opciones": [
+   "Sí",
+   "No",
+   "No, pero ayuda muchísimo"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 1,
+  "pregunta": "¿Qué es lo más importante en la vida?",
+  "opciones": [
+   "La libertad",
+   "La seguridad",
+   "El amor",
+   "El éxito"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 1,
+  "pregunta": "¿Estamos solos en el universo?",
+  "opciones": [
+   "Sí",
+   "No, y algún día los conoceremos",
+   "Hay vida, pero nunca la veremos"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 1,
+  "pregunta": "¿Existe el destino?",
+  "opciones": [
+   "Sí",
+   "No",
+   "Un poco"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 1,
+  "pregunta": "¿Vivimos en una simulación?",
+  "opciones": [
+   "Seguro",
+   "Es posible",
+   "Imposible"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 2,
+  "pregunta": "Si nadie te viera nunca, ¿serías la misma persona?",
+  "opciones": [
+   "Sí",
+   "Bastante parecida",
+   "Ni de broma"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 2,
+  "pregunta": "¿Existe el amor para toda la vida?",
+  "opciones": [
+   "Sí",
+   "Existe, pero es rarísimo",
+   "No, es un invento"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 2,
+  "pregunta": "Puedes reiniciar tu vida desde los 10 años sabiendo todo lo que sabes ahora.",
+  "opciones": [
+   "Reinicio ya",
+   "Me quedo como estoy"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 2,
+  "pregunta": "¿Qué te da más miedo?",
+  "opciones": [
+   "Morir joven",
+   "Envejecer solo",
+   "Una vida mediocre",
+   "Que te olviden"
+  ]
+ },
+ {
+  "categoria": "existencial",
+  "picante": 2,
+  "pregunta": "¿Querrías saber el sentido de la vida aunque fuera decepcionante?",
+  "opciones": [
+   "Sí",
+   "No"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 1,
+  "pregunta": "¿Qué asignatura de la carrera eliminarías?",
+  "opciones": [
+   "Cálculo",
+   "Física",
+   "Estructura de Computadores",
+   "Ninguna, todas sirven"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 1,
+  "pregunta": "En un trabajo de grupo hay alguien que no hace nada. ¿Qué haces?",
+  "opciones": [
+   "Lo quito del trabajo",
+   "Hago su parte y me quejo",
+   "Se lo digo al profe"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 1,
+  "pregunta": "¿Para qué sirve de verdad la carrera?",
+  "opciones": [
+   "Para aprender",
+   "Para el título",
+   "Para los contactos",
+   "Para nada"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 1,
+  "pregunta": "Examen a las 8:30. ¿Qué haces la noche anterior?",
+  "opciones": [
+   "Duermo 8 horas",
+   "Estudio hasta las 4",
+   "Salgo y que sea lo que Dios quiera"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 1,
+  "pregunta": "¿Usar IA para hacer las prácticas es hacer trampa?",
+  "opciones": [
+   "Sí",
+   "Depende de cómo",
+   "No, es una herramienta"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 1,
+  "pregunta": "Al acabar la carrera, ¿dónde te ves?",
+  "opciones": [
+   "En una big tech",
+   "En una startup",
+   "Montando mi empresa",
+   "De funcionario"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 1,
+  "pregunta": "¿Ir a clase o estudiar por tu cuenta?",
+  "opciones": [
+   "A clase siempre",
+   "Solo a las importantes",
+   "Por mi cuenta"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 1,
+  "pregunta": "¿Máster después de la carrera?",
+  "opciones": [
+   "Sí",
+   "No, a trabajar ya",
+   "Más adelante"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 1,
+  "pregunta": "¿Mejor sitio para estudiar?",
+  "opciones": [
+   "La biblioteca",
+   "Casa",
+   "Una cafetería",
+   "El laboratorio"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 2,
+  "pregunta": "¿Sentarse siempre en primera fila es de pelota?",
+  "opciones": [
+   "Sí",
+   "No, es de listo",
+   "Depende de quién"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 2,
+  "pregunta": "¿Te cambiarías de carrera ahora mismo si no perdieras años?",
+  "opciones": [
+   "Sí",
+   "No",
+   "Me lo he planteado"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 2,
+  "pregunta": "¿Cuánto debería cobrar un ingeniero junior en Madrid?",
+  "opciones": [
+   "Menos de 25.000 €",
+   "Entre 25.000 y 35.000 €",
+   "Más de 35.000 €"
+  ]
+ },
+ {
+  "categoria": "uni",
+  "picante": 2,
+  "pregunta": "Un compañero te pide tu práctica para 'inspirarse'.",
+  "opciones": [
+   "Se la paso",
+   "Se la explico, pero no se la paso",
+   "No"
+  ]
+ },
+ {
+  "categoria": "quien",
+  "picante": 1,
+  "pregunta": "¿Quién es más probable que acabe siendo millonario y no avise a nadie?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 1,
+  "pregunta": "¿Quién es más probable que llore viendo una peli de Pixar?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 1,
+  "pregunta": "¿Quién es más probable que sobreviva a un apocalipsis zombi?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 1,
+  "pregunta": "¿Quién es más probable que se pierda en Madrid incluso con GPS?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 1,
+  "pregunta": "¿Quién es más probable que llegue tarde a su propia boda?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 1,
+  "pregunta": "¿Quién es más probable que monte una startup antes de acabar la carrera?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 1,
+  "pregunta": "¿Quién es más probable que se haga famoso en TikTok?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 1,
+  "pregunta": "¿Quién es más probable que adopte cinco gatos?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 2,
+  "pregunta": "¿Quién es más probable que vuelva con su ex?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 2,
+  "pregunta": "¿Quién es más probable que suspenda una asignatura por no presentarse al examen?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 2,
+  "pregunta": "¿Quién es más probable que mande audios de 5 minutos?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 2,
+  "pregunta": "¿Quién es más probable que se una a una secta sin darse cuenta?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 2,
+  "pregunta": "¿Quién es más probable que stalkee a su crush a las 3 de la mañana?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 2,
+  "pregunta": "¿Quién es más probable que mienta en su CV?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 3,
+  "pregunta": "¿Quién es más probable que tenga un perfil secreto en redes?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 3,
+  "pregunta": "¿Quién es más probable que deje a alguien por WhatsApp?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 3,
+  "pregunta": "¿Quién es más probable que acabe en un reality?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 3,
+  "pregunta": "¿Quién es más probable que cuente un secreto de este grupo?",
+  "opciones": null
+ }
 ]
