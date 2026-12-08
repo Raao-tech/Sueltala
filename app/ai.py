@@ -45,6 +45,11 @@ async def contraargumento(pregunta: str, opciones: list[str], mayoritaria: int) 
             resp.raise_for_status()
             texto = resp.json()["choices"][0]["message"]["content"].strip()
             return texto or None
-    except Exception as e:  # red caída, clave mala, modelo retirado...
+    except httpx.HTTPStatusError as e:
+        # 401 = clave mala · 404 = el modelo no existe o se retiró · 429 = límite de uso
+        print(f"[ia] Groq respondió {e.response.status_code} con el modelo "
+              f"'{cuerpo['model']}': {e.response.text[:300]}")
+        return None
+    except Exception as e:  # red caída, timeout...
         print(f"[ia] Groq falló: {e!r}")
         return None
