@@ -299,9 +299,54 @@ def test_bateria_real_es_valida():
     assert len(preguntas) >= 100
     claves = set()
     for p in preguntas:
-        assert p["categoria"] in {"hipotetica", "dilema", "incomoda", "polemica", "existencial", "uni", "quien", "amor"}
+        assert p["categoria"] in {"hipotetica", "dilema", "incomoda", "polemica", "existencial", "uni", "quien", "amor", "examen"}
+        if p["categoria"] == "examen":
+            assert p["asignatura"] and 0 <= p["correcta"] < len(p["opciones"])
         assert p["picante"] in (1, 2, 3)
         if p["categoria"] != "quien":
             assert 2 <= len(p["opciones"]) <= 4
         assert Juego.clave(p) not in claves
         claves.add(Juego.clave(p))
+
+
+# ---------------------------------------------------------------- preguntas de clase
+
+CLASE = [{"categoria": "examen", "asignatura": "FBDD", "picante": 1, "pregunta": "¿σ es…?",
+          "opciones": ["Selección", "Proyección", "Unión"], "correcta": 0}]
+
+
+def test_pregunta_de_clase_baraja_y_puntua():
+    j, ids = juego_con(3, preguntas=PREGUNTAS + CLASE)
+    j.cambiar_ajustes({"clase": 50})
+    for _ in range(30):                       # buscamos una ronda de clase
+        j.fase = Fase.LOBBY
+        j.avanzar()
+        if j.ronda.correcta is not None:
+            break
+    r = j.ronda
+    assert r.correcta is not None and r.opciones[r.correcta] == "Selección"
+    j.votar(ids[0], r.correcta); j.votar(ids[1], r.correcta); j.votar(ids[2], (r.correcta + 1) % 3)
+    j.avanzar(); j.avanzar(); j.avanzar()     # -> RESULTADO
+    assert r.regla == "examen" and set(r.acertantes) == set(ids[:2])
+    assert j.jugadores[ids[0]].puntos == g.PUNTOS_ACIERTO and j.jugadores[ids[2]].puntos == 0
+    assert j.vista_jugador(ids[0])["ronda"]["acerte"] is True
+    assert j.vista_pantalla()["ronda"]["correcta"] == r.correcta
+
+
+def test_no_revela_la_correcta_antes_de_tiempo():
+    j, ids = juego_con(3, preguntas=CLASE)
+    j.cambiar_ajustes({"clase": 50})
+    j.avanzar()
+    assert "correcta" not in j.vista_pantalla()["ronda"]
+    assert "correcta" not in j.vista_jugador(ids[0])["ronda"]
+    j.avanzar()                               # REVELACION
+    assert "correcta" not in j.vista_pantalla()["ronda"]
+
+
+def test_clase_desactivada_no_salen():
+    j, ids = juego_con(2, preguntas=PREGUNTAS + CLASE)
+    j.cambiar_ajustes({"clase": 0})
+    for _ in range(20):
+        j.fase = Fase.LOBBY
+        j.avanzar()
+        assert j.ronda.correcta is None

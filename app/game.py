@@ -38,6 +38,7 @@ PROB_INFILTRADO = 0.7    # probabilidad de infiltrado si la ronda anterior NO lo
 MIN_JUGADORES_INFILTRADO = 3
 PUNTOS_INFILTRADO_LIBRE = 3   # el infiltrado no fue pillado
 PUNTOS_CAZADOR = 1            # por cada jugador que señaló bien al infiltrado
+PUNTOS_ACIERTO = 1            # preguntas de clase: por acertar la respuesta correcta
 PROB_PREGUNTA_IA = 0.4        # con preguntas IA activadas, % de rondas que usan una
 GRACIA_TODOS_VOTARON = 2.0    # segundos de margen cuando ya han votado todos
 TIEMPO_DESENMASCARADO = 10    # segundos que se ve quién era el infiltrado (si hay reloj de voto)
@@ -49,6 +50,7 @@ OPCIONES_AJUSTES = {
     "rondas": [0, 5, 10, 15, 20],
     "picante": [1, 2, 3],            # 1 suave · 2 medio · 3 sin filtro
     "preguntas_ia": [False, True],
+    "clase": [0, 15, 30, 50],        # % de rondas con pregunta de clase (con respuesta correcta)
 }
 
 
@@ -59,6 +61,7 @@ class Ajustes:
     rondas: int = 0
     picante: int = 2
     preguntas_ia: bool = False
+    clase: int = 15
 
 
 class Fase(str, Enum):
@@ -94,10 +97,11 @@ class Jugador:
     con_minoria: int = 0
     escapes: int = 0         # veces que fue infiltrado y no le pillaron
     cazas: int = 0           # veces que señaló bien al infiltrado
+    aciertos: int = 0        # preguntas de clase acertadas
 
     def reset_estadisticas(self) -> None:
         self.puntos = self.cambios = self.con_mayoria = self.con_minoria = 0
-        self.escapes = self.cazas = 0
+        self.escapes = self.cazas = self.aciertos = 0
 
 
 @dataclass
@@ -107,12 +111,15 @@ class Ronda:
     pregunta: str
     opciones: list[str]
     origen: str = "bateria"                                   # "bateria" | "ia"
+    asignatura: str | None = None                             # preguntas de clase
+    correcta: int | None = None                               # índice de la respuesta correcta (clase)
+    acertantes: list[str] = field(default_factory=list)
     voto1: dict[str, int] = field(default_factory=dict)      # id_jugador -> índice de opción
     voto2: dict[str, int] = field(default_factory=dict)
     infiltrado: str | None = None
     opcion_infiltrado: int | None = None
     sospechas: dict[str, str] = field(default_factory=dict)   # quien_vota -> id_sospechoso
-    regla: str | None = None              # "ia" | "minoria" | "dividido"
+    regla: str | None = None              # "ia" | "minoria" | "dividido" | "examen"
     opcion_mayoritaria: int | None = None
     defensores: list[str] = field(default_factory=list)
     contraargumento: str | None = None
@@ -294,10 +301,13 @@ class Juego:
         """Identifica una pregunta (los dilemas comparten texto, así que usamos también las opciones)."""
         return p["pregunta"] + " | " + " / ".join(p.get("opciones") or [])
 
-    def _candidatas(self) -> list[dict]:
+    def _candidatas(self, clase: bool = False) -> list[dict]:
         n = len(self.activos())
+        if clase:
+            return [p for p in self.preguntas if p.get("correcta") is not None]
         return [p for p in self.preguntas
-                if p.get("picante", 2) <= self.ajustes.picante
+                if p.get("correcta") is None
+                and p.get("picante", 2) <= self.ajustes.picante
                 and not (p.get("categoria") == "quien" and n < 2)]
 
     def _robar_pregunta(self) -> dict:
@@ -305,10 +315,13 @@ class Juego:
             p = self.cola_ia.pop(0)
             if not (p.get("categoria") == "quien" and len(self.activos()) < 2):
                 return p
-        candidatas = [p for p in self._candidatas() if self.clave(p) not in self._usadas]
+        clase = bool(self.ajustes.clase) and self.rng.random() < self.ajustes.clase / 100
+        if clase and not self._candidatas(clase=True):
+            clase = False
+        candidatas = [p for p in self._candidatas(clase) if self.clave(p) not in self._usadas]
         if not candidatas:                 # se acabaron: empezamos de nuevo el mazo
-            self._usadas.clear()
-            candidatas = self._candidatas()
+            self._usadas -= {self.clave(p) for p in self._candidatas(clase)}
+            candidatas = self._candidatas(clase)
         if not candidatas:
             candidatas = [p for p in self.preguntas if p.get("categoria") != "quien"]
         p = self.rng.choice(candidatas)
@@ -317,13 +330,21 @@ class Juego:
 
     def _nueva_ronda(self) -> None:
         p = self._robar_pregunta()
+        correcta = None
         if p.get("categoria") == "quien":
             opciones = [j.nombre for j in self.activos()]
+        elif p.get("correcta") is not None:
+            # preguntas de clase: barajamos para que no se memorice la posición
+            texto_ok = p["opciones"][p["correcta"]]
+            opciones = list(p["opciones"])
+            self.rng.shuffle(opciones)
+            correcta = opciones.index(texto_ok)
         else:
             opciones = list(p["opciones"])
         self.numero_ronda += 1
         r = Ronda(numero=self.numero_ronda, categoria=p.get("categoria", "general"),
-                  pregunta=p["pregunta"], opciones=opciones, origen=p.get("origen", "bateria"))
+                  pregunta=p["pregunta"], opciones=opciones, origen=p.get("origen", "bateria"),
+                  asignatura=p.get("asignatura"), correcta=correcta)
 
         self._antes_de_esta_ronda = self._ultima_tuvo_infiltrado
         activos = self.activos()
@@ -366,6 +387,15 @@ class Juego:
                 self.jugadores[jid].cambios += 1
 
         votos = {**r.voto1, **r.voto2}   # el segundo voto manda; si no votó otra vez, vale el primero
+        if r.correcta is not None:
+            # pregunta de clase: aquí no hay debate que forzar, hay respuesta correcta
+            r.regla = "examen"
+            r.acertantes = [jid for jid, op in votos.items() if op == r.correcta]
+            for jid in r.acertantes:
+                if jid in self.jugadores:
+                    self.jugadores[jid].puntos += PUNTOS_ACIERTO
+                    self.jugadores[jid].aciertos += 1
+            return
         if not votos:
             r.regla = None
             return
@@ -437,6 +467,7 @@ class Juego:
             ("con_mayoria", "🐑 Del rebaño", "votó con la mayoría {n} veces"),
             ("escapes", "🕵️ Infiltrado perfecto", "se libró {n} veces"),
             ("cazas", "🔎 Detective", "pilló al infiltrado {n} veces"),
+            ("aciertos", "🤓 Empollón", "acertó {n} preguntas de clase"),
         ]
         res = []
         for attr, titulo, detalle in defs:
@@ -489,7 +520,7 @@ class Juego:
         f = self.fase
         votos_fase = r.voto2 if f == Fase.VOTO2 else r.voto1
         d = {"numero": r.numero, "categoria": r.categoria, "pregunta": r.pregunta,
-             "opciones": r.opciones, "origen": r.origen,
+             "opciones": r.opciones, "origen": r.origen, "asignatura": r.asignatura,
              "votados": len(votos_fase), "total": len(self.activos())}
         if fase_alcanzada(f, Fase.REVELACION):
             d["resultados1"] = self._resultados(r.voto1)
@@ -501,6 +532,8 @@ class Juego:
             d.update(regla=r.regla, opcion_mayoritaria=r.opcion_mayoritaria,
                      defensores=[self.nombre(x) for x in r.defensores],
                      contraargumento=r.contraargumento, ia_pensando=r.ia_pensando)
+            if r.correcta is not None:
+                d.update(correcta=r.correcta, acertantes=[self.nombre(x) for x in r.acertantes])
         if f == Fase.CAZA:
             d["sospechas_hechas"] = len(r.sospechas)
         if f == Fase.DESENMASCARADO:
@@ -530,7 +563,7 @@ class Juego:
             return v
         f = self.fase
         d = {"numero": r.numero, "categoria": r.categoria, "pregunta": r.pregunta,
-             "opciones": r.opciones}
+             "opciones": r.opciones, "asignatura": r.asignatura}
         if f == Fase.VOTO1:
             d["mi_voto"] = r.voto1.get(jid)
         elif f == Fase.VOTO2:
@@ -543,6 +576,9 @@ class Juego:
         if f == Fase.RESULTADO:
             d["regla"] = r.regla
             d["defiendo"] = jid in r.defensores
+            if r.correcta is not None:
+                d["correcta"] = r.opciones[r.correcta]
+                d["acerte"] = jid in r.acertantes
         if f == Fase.CAZA:
             d["candidatos"] = [{"id": x.id, "nombre": x.nombre}
                                for x in self.jugadores.values() if x.id != jid]

@@ -103,3 +103,6 @@ button:disabled { opacity: .5; cursor: default; }
 .titulo-premio b { display: block; font-size: 1.1em; }
 
 @media (max-width: 900px) { .gato-escena { display: none; } .ajuste { grid-template-columns: 1fr; } }
+
+.opcion.correcta { border: 2px solid var(--ok); }
+.opcion.correcta .barra { background: rgba(46,196,182,.3); }

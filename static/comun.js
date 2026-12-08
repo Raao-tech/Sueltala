@@ -9,6 +9,7 @@ const CATEGORIAS = {
   existencial: { emoji: "🧠", nombre: "Existencial", color: "#2ec4b6" },
   uni: { emoji: "🎓", nombre: "Vida uni", color: "#9be564" },
   quien: { emoji: "👉", nombre: "¿Quién es más probable?", color: "#ff7ac6" },
+  examen: { emoji: "📚", nombre: "Pregunta de clase", color: "#c3a6ff" },
   general: { emoji: "💬", nombre: "Pregunta", color: "#8a8a8a" },
 };
 
@@ -20,10 +21,11 @@ function esc(texto) {
   })[c]);
 }
 
-function chipCategoria(cat, origen) {
+function chipCategoria(cat, origen, asignatura) {
   const c = CATEGORIAS[cat] || CATEGORIAS.general;
   const ia = origen === "ia" ? ` <span class="chip" style="background:#e9e4ff">✨ IA</span>` : "";
-  return `<span class="chip" style="background:${c.color}">${c.emoji} ${esc(c.nombre)}</span>${ia}`;
+  const nombre = asignatura ? `${c.nombre} · ${asignatura}` : c.nombre;
+  return `<span class="chip" style="background:${c.color}">${c.emoji} ${esc(nombre)}</span>${ia}`;
 }
 
 // Qué gato sale en cada momento (static/img/gato_*.svg)
@@ -33,7 +35,7 @@ function gatoPara(estado) {
   if (f === "lobby") return "hola";
   if (f === "voto1" || f === "voto2") return "pensando";
   if (f === "revelacion") return "sorpresa";
-  if (f === "resultado") return r.regla === "ia" ? "robot" : r.regla === "minoria" ? "micro" : "sorpresa";
+  if (f === "resultado") return { ia: "robot", minoria: "micro", examen: "corona" }[r.regla] || "sorpresa";
   if (f === "caza" || f === "desenmascarado") return "espia";
   if (f === "final") return "corona";
   return "dormido";

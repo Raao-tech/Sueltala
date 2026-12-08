@@ -76,7 +76,7 @@ function pintar() {
     return;
   }
 
-  html += `<div>${chipCategoria(r.categoria)}</div><p class="pregunta">${esc(r.pregunta)}</p>`;
+  html += `<div>${chipCategoria(r.categoria, null, r.asignatura)}</div><p class="pregunta">${esc(r.pregunta)}</p>`;
 
   if (r.secreto) {
     html += `<div class="secreto">🕵️ <b>Eres el infiltrado.</b> Vota y defiende
@@ -93,6 +93,10 @@ function pintar() {
               data-op="${i}"><b>${LETRAS[i]}</b> · ${esc(o)}</button>`).join("");
   } else if (f === "revelacion") {
     html += `<p class="aviso">👀 Mira la pantalla y ¡debatid!</p>`;
+  } else if (f === "resultado" && r.regla === "examen") {
+    html += r.acerte
+      ? `<p class="aviso fuerte" style="border-color:var(--ok)">✅ ¡Acertaste! +1</p>`
+      : `<p class="aviso fuerte">❌ Era: ${esc(r.correcta)}</p>`;
   } else if (f === "resultado") {
     html += r.defiendo
       ? `<p class="aviso fuerte">🎤 ¡Te toca defenderte!</p>`

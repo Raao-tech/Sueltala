@@ -1600,5 +1600,980 @@
   "picante": 3,
   "pregunta": "¿Quién es más probable que tenga una relación secreta ahora mismo?",
   "opciones": null
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "¿Qué es una superclave?",
+  "opciones": [
+   "Atributos que identifican de forma única cada tupla",
+   "Una clave mínima",
+   "La clave elegida como principal",
+   "Atributos que referencian otra tabla"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Una clave candidata es…",
+  "opciones": [
+   "Una superclave mínima",
+   "Cualquier superclave",
+   "Una clave externa",
+   "Un atributo no primo"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "¿Quién presentó el modelo relacional en 1970?",
+  "opciones": [
+   "Ted Codd (IBM)",
+   "Peter Chen",
+   "Raymond Boyce",
+   "Ramez Elmasri"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "El GRADO de una relación es…",
+  "opciones": [
+   "Su número de atributos",
+   "Su número de tuplas",
+   "Su número de claves",
+   "Su forma normal más alta"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Cada fila de una tabla en el modelo relacional se llama…",
+  "opciones": [
+   "Tupla",
+   "Dominio",
+   "Esquema",
+   "Atributo"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "El DOMINIO de un atributo es…",
+  "opciones": [
+   "El conjunto de valores que puede tomar",
+   "La tabla a la que pertenece",
+   "Su clave",
+   "Su número de nulos"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Una clave externa es…",
+  "opciones": [
+   "Atributos que referencian la clave de otra relación",
+   "La clave primaria de la propia tabla",
+   "Una clave candidata no elegida",
+   "Un índice secundario"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "En el modelo relacional, los atributos pueden ser…",
+  "opciones": [
+   "Ni compuestos ni multivaluados",
+   "Multivaluados si son clave",
+   "Compuestos si no son clave",
+   "Compuestos y multivaluados"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "En E/R, 'Edad' calculada a partir de 'FechaNac' es un atributo…",
+  "opciones": [
+   "Derivado",
+   "Multivaluado",
+   "Compuesto",
+   "Clave"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "'Ubicaciones' de un DEPARTAMENTO que puede tener varias es un atributo…",
+  "opciones": [
+   "Multivaluado",
+   "Derivado",
+   "Compuesto",
+   "Atómico"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Una entidad débil es…",
+  "opciones": [
+   "La que no tiene clave propia y depende de otra",
+   "La que tiene pocos atributos",
+   "La que no participa en relaciones",
+   "La que solo tiene atributos derivados"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Al pasar una relación M:N del E/R al modelo relacional…",
+  "opciones": [
+   "Se crea una tabla nueva con las claves de ambas",
+   "Se pone una clave externa en cualquiera de las dos",
+   "Se fusionan las dos entidades",
+   "Se ignora la relación"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Al pasar un atributo multivaluado al modelo relacional…",
+  "opciones": [
+   "Se crea una tabla con la clave de la entidad y el atributo",
+   "Se guardan los valores separados por comas",
+   "Se crea una columna por cada valor",
+   "Se elimina"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "DEPARTAMENTO (1) – EMPLEADO (N). ¿Dónde va la clave externa?",
+  "opciones": [
+   "En EMPLEADO",
+   "En DEPARTAMENTO",
+   "Obligatoriamente en una tabla nueva",
+   "En las dos"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Una relación está en 1FN si…",
+  "opciones": [
+   "Todos sus atributos son atómicos",
+   "No hay dependencias parciales",
+   "No hay dependencias transitivas",
+   "Todo determinante es superclave"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "La 2FN exige, además de 1FN…",
+  "opciones": [
+   "Que no haya dependencias parciales de la clave",
+   "Que no haya dependencias transitivas",
+   "Que todo determinante sea superclave",
+   "Que no haya nulos"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "La 3FN elimina…",
+  "opciones": [
+   "Las dependencias transitivas de atributos no primos",
+   "Los atributos multivaluados",
+   "Solo las dependencias parciales",
+   "Las claves externas"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Una relación está en FNBC si…",
+  "opciones": [
+   "Todo determinante de una DF no trivial es superclave",
+   "Está en 2FN",
+   "No tiene atributos primos",
+   "Tiene una única clave"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "¿Cuál es la forma normal más estricta de estas?",
+  "opciones": [
+   "FNBC",
+   "3FN",
+   "2FN",
+   "1FN"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Regla de Armstrong: {X → Y, Y → Z} ⊨ X → Z",
+  "opciones": [
+   "Transitividad",
+   "Aumento",
+   "Reflexividad",
+   "Pseudotransitividad"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Regla de Armstrong: si Y ⊆ X, entonces X → Y",
+  "opciones": [
+   "Reflexividad",
+   "Aumento",
+   "Unión",
+   "Proyección"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Regla de Armstrong: {X → Y} ⊨ XZ → YZ",
+  "opciones": [
+   "Aumento",
+   "Transitividad",
+   "Unión",
+   "Descomposición"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Regla de Armstrong: {X → YZ} ⊨ X → Y",
+  "opciones": [
+   "Proyección (descomposición)",
+   "Aditividad (unión)",
+   "Aumento",
+   "Reflexividad"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "R(A,B,C) con A → B y B → C. ¿Cuál es la clave?",
+  "opciones": [
+   "A",
+   "B",
+   "AB",
+   "C"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "R(A,B,C,D), clave AB, con AB → C y C → D. ¿Forma normal más alta?",
+  "opciones": [
+   "2FN",
+   "3FN",
+   "FNBC",
+   "1FN"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "R(A,B,C), claves AB y AC, con AB → C y C → B. ¿Forma normal más alta?",
+  "opciones": [
+   "3FN",
+   "FNBC",
+   "2FN",
+   "1FN"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Una descomposición con reunión sin pérdida (no aditiva) garantiza…",
+  "opciones": [
+   "Que al reunir no aparecen tuplas espurias",
+   "Que se conservan todas las DF",
+   "Que no hay nulos",
+   "Que todo queda en FNBC"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Las tuplas espurias aparecen al…",
+  "opciones": [
+   "Hacer un NATURAL JOIN de una mala descomposición",
+   "Insertar valores nulos",
+   "Crear un índice",
+   "Usar GROUP BY"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Un atributo primo es…",
+  "opciones": [
+   "El que forma parte de alguna clave candidata",
+   "El que guarda números primos",
+   "El que no depende de ningún otro",
+   "Una clave externa"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "En álgebra relacional, σ (sigma) es…",
+  "opciones": [
+   "Selección: filtra filas",
+   "Proyección: elige columnas",
+   "Reunión",
+   "Unión"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "En álgebra relacional, π (pi) es…",
+  "opciones": [
+   "Proyección: elige columnas",
+   "Selección: filtra filas",
+   "Producto cartesiano",
+   "División"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Para hacer R ∪ S, R y S tienen que ser…",
+  "opciones": [
+   "Compatibles (mismos atributos y dominios)",
+   "Del mismo tamaño",
+   "Con la misma clave primaria",
+   "Nada, siempre se puede"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "R tiene 10 tuplas y S tiene 5. ¿Cuántas tiene R × S?",
+  "opciones": [
+   "50",
+   "15",
+   "10",
+   "5"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "'Alumnos matriculados en TODAS las asignaturas' se expresa con…",
+  "opciones": [
+   "La división (÷)",
+   "La unión",
+   "Una selección",
+   "Una proyección"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "En { t | EMPLEADO(t) and t.Sueldo > 30000 }, la variable t es…",
+  "opciones": [
+   "Una variable de tupla libre",
+   "Una variable acotada",
+   "Un dominio",
+   "Una constante"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "En cálculo relacional, ∀ es el cuantificador…",
+  "opciones": [
+   "Universal",
+   "Existencial",
+   "De selección",
+   "De proyección"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Un lenguaje de consulta es relacionalmente completo si…",
+  "opciones": [
+   "Puede expresar cualquier consulta del álgebra relacional",
+   "Soporta transacciones",
+   "Tiene índices",
+   "Permite triggers"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "En SQL, ¿qué cláusula filtra grupos después de un GROUP BY?",
+  "opciones": [
+   "HAVING",
+   "WHERE",
+   "ORDER BY",
+   "DISTINCT"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "En SQL, ¿qué da NULL = NULL?",
+  "opciones": [
+   "Desconocido (NULL), no TRUE",
+   "TRUE",
+   "FALSE",
+   "Un error"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "¿Cómo se comprueba en SQL si una columna es nula?",
+  "opciones": [
+   "IS NULL",
+   "= NULL",
+   "== NULL",
+   "EQUALS NULL"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "A LEFT JOIN B devuelve…",
+  "opciones": [
+   "Todas las filas de A, con NULL si no tienen pareja en B",
+   "Solo las filas con pareja en ambas",
+   "Todas las filas de B",
+   "El producto cartesiano"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "COUNT(*) frente a COUNT(columna)…",
+  "opciones": [
+   "COUNT(columna) no cuenta los NULL",
+   "Son exactamente iguales",
+   "COUNT(*) no cuenta los NULL",
+   "COUNT(columna) quita duplicados"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "¿Qué SGBD usamos en las prácticas de FBDD?",
+  "opciones": [
+   "PostgreSQL",
+   "MySQL",
+   "Oracle",
+   "SQLite"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "Una clave candidata del E/R equivale en SQL a…",
+  "opciones": [
+   "UNIQUE",
+   "FOREIGN KEY",
+   "CHECK",
+   "DEFAULT"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "¿Qué hace DISTINCT en un SELECT?",
+  "opciones": [
+   "Elimina filas duplicadas",
+   "Ordena el resultado",
+   "Quita los nulos",
+   "Agrupa por columnas"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "ON DELETE CASCADE en una clave externa hace que…",
+  "opciones": [
+   "Al borrar la fila referenciada se borren las que la referencian",
+   "No se pueda borrar nunca",
+   "Se ponga NULL en las que la referencian",
+   "Se haga una copia de seguridad"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "FBDD",
+  "pregunta": "¿Cuántos ECTS tiene FBDD?",
+  "opciones": [
+   "6",
+   "4,5",
+   "9",
+   "12"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "InsertSort con una tabla YA ordenada de N elementos: ¿cuántas cdc hace?",
+  "opciones": [
+   "N − 1",
+   "N²/2",
+   "N log N",
+   "0"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Caso peor de InsertSort (en cdc)…",
+  "opciones": [
+   "N²/2 + O(N)",
+   "N log N",
+   "N − 1",
+   "2N"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Una tabla de N elementos ordenada al revés tiene… inversiones",
+  "opciones": [
+   "N(N−1)/2",
+   "N",
+   "N − 1",
+   "N²"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "σ tiene 100 elementos y 4.500 inversiones. ¿Cuántas tiene σᵗ (la traspuesta)?",
+  "opciones": [
+   "450",
+   "4.500",
+   "4.950",
+   "0"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Caso medio óptimo de un algoritmo de ordenación LOCAL…",
+  "opciones": [
+   "Θ(N²): al menos N²/4",
+   "Θ(N log N)",
+   "Θ(N)",
+   "Θ(log N)"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "¿Cuál de estos es un algoritmo de ordenación local?",
+  "opciones": [
+   "BubbleSort",
+   "MergeSort",
+   "QuickSort",
+   "HeapSort"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Caso peor de QuickSort…",
+  "opciones": [
+   "Θ(N²)",
+   "Θ(N log N)",
+   "Θ(N)",
+   "Θ(log N)"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Caso peor de MergeSort…",
+  "opciones": [
+   "Θ(N log N)",
+   "Θ(N²)",
+   "Θ(N)",
+   "Θ(2ᴺ)"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Caso medio de QuickSort (en cdc)…",
+  "opciones": [
+   "2N ln N + O(N)",
+   "N²/4",
+   "N log N / 2",
+   "N − 1"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Caso peor de HeapSort…",
+  "opciones": [
+   "Θ(N log N)",
+   "Θ(N²)",
+   "Θ(N)",
+   "Θ(log N)"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "f = o(g) significa que…",
+  "opciones": [
+   "f/g → 0",
+   "f/g → 1",
+   "f ≤ C·g a partir de cierto N",
+   "f/g → ∞"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "f ∼ g significa que…",
+  "opciones": [
+   "f/g → 1",
+   "f/g → 0",
+   "f ≤ C·g a partir de cierto N",
+   "f = g para todo N"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "f = O(g) significa que…",
+  "opciones": [
+   "f ≤ C·g a partir de cierto N",
+   "f/g → 0",
+   "f/g → 1",
+   "f ≥ C·g a partir de cierto N"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "¿Cuántas hojas tiene como mínimo un árbol de decisión para ordenar N elementos?",
+  "opciones": [
+   "N!",
+   "N",
+   "2ᴺ",
+   "N log N"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Cota inferior del caso peor para ordenar por comparación de claves…",
+  "opciones": [
+   "Ω(N log N)",
+   "Ω(N)",
+   "Ω(N²)",
+   "Ω(log N)"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Búsqueda binaria en una tabla ordenada de N elementos, caso peor…",
+  "opciones": [
+   "⌊log₂ N⌋ + 1 cdc",
+   "N cdc",
+   "N/2 cdc",
+   "√N cdc"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Búsqueda lineal con éxito y probabilidad uniforme: coste medio…",
+  "opciones": [
+   "(N+1)/2",
+   "N",
+   "log N",
+   "N/4"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Caso peor de Buscar en un ABdB de N nodos…",
+  "opciones": [
+   "N",
+   "log N",
+   "N log N",
+   "1"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Caso peor de Buscar en un AVL de N nodos…",
+  "opciones": [
+   "Θ(log N)",
+   "N",
+   "N log N",
+   "1"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "En un AVL, la diferencia de alturas de los subárboles de cada nodo es como mucho…",
+  "opciones": [
+   "1",
+   "0",
+   "2",
+   "log N"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "El factor de carga de una tabla hash es…",
+  "opciones": [
+   "n/m: elementos entre posiciones",
+   "m/n: posiciones entre elementos",
+   "El número de colisiones",
+   "La longitud de la clave"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "La función hash de división es…",
+  "opciones": [
+   "h(k) = k mod m",
+   "h(k) = ⌊m · (k·A mod 1)⌋",
+   "h(k) = k / m",
+   "h(k) = k²"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Direccionamiento abierto con sondeo lineal: si h(k) está ocupada…",
+  "opciones": [
+   "Se prueba h(k)+1, h(k)+2… (mod m)",
+   "Se descarta el elemento",
+   "Se encadena en una lista",
+   "Se duplica la tabla"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Ecuación del caso peor de QuickSort…",
+  "opciones": [
+   "W(N) = W(N−1) + N − 1",
+   "W(N) = 2W(N/2) + N − 1",
+   "W(N) = W(N/2) + 1",
+   "W(N) = 2W(N−1)"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "Ecuación del caso peor de MergeSort…",
+  "opciones": [
+   "W(N) = 2W(N/2) + N − 1",
+   "W(N) = W(N−1) + N − 1",
+   "W(N) = W(N/2) + 1",
+   "W(N) = N·W(N−1)"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "T(N) = 2T(N/2) + N crece como…",
+  "opciones": [
+   "Θ(N log N)",
+   "Θ(N)",
+   "Θ(N²)",
+   "Θ(log N)"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "T(N) = T(N/2) + 1 crece como…",
+  "opciones": [
+   "Θ(log N)",
+   "Θ(N)",
+   "Θ(1)",
+   "Θ(N log N)"
+  ],
+  "correcta": 0
+ },
+ {
+  "categoria": "examen",
+  "picante": 1,
+  "asignatura": "Análisis de Algoritmos",
+  "pregunta": "T(N) = 9T(N/3) + N crece como…",
+  "opciones": [
+   "Θ(N²)",
+   "Θ(N log N)",
+   "Θ(N³)",
+   "Θ(N)"
+  ],
+  "correcta": 0
  }
 ]

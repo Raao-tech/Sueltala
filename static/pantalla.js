@@ -28,6 +28,7 @@ const ETIQUETAS = {
   rondas: { titulo: "🔁 Rondas", valor: (v) => (v ? `${v}` : "∞ Infinitas") },
   picante: { titulo: "🌶️ Picante", valor: (v) => ["", "🌶️ Suave", "🌶️🌶️ Medio", "🌶️🌶️🌶️ Sin filtro"][v] },
   preguntas_ia: { titulo: "✨ Preguntas de la IA", valor: (v) => (v ? "Sí" : "No") },
+  clase: { titulo: "📚 Preguntas de clase", valor: (v) => ({ 0: "Nunca", 15: "A veces", 30: "Bastantes", 50: "Muchas" })[v] },
 };
 
 function panelAjustes() {
@@ -77,7 +78,7 @@ const BOTON = {
 
 function cabecera(r) {
   const total = estado.rondas.total;
-  return `<div class="cabecera-escenario">${chipCategoria(r.categoria, r.origen)}
+  return `<div class="cabecera-escenario">${chipCategoria(r.categoria, r.origen, r.asignatura)}
             <span class="suave">Ronda ${r.numero}${total ? ` de ${total}` : ""}</span>
             <span class="reloj" data-reloj hidden></span></div>`;
 }
@@ -117,7 +118,7 @@ function pintar() {
       html += opcionesConVotos(r.resultados1);
       html += `<div class="caja">🗣️ ¡Debatid! Empieza hablando la minoría.</div>`;
     } else if (f === "resultado") {
-      html += opcionesConVotos(r.resultados2, r.opcion_mayoritaria);
+      html += opcionesConVotos(r.resultados2, r.opcion_mayoritaria, r.correcta);
       if (r.cambios && r.cambios.length) {
         html += `<div class="caja">🔄 Cambiaron de opinión: ${r.cambios.map((c) =>
           `<b>${esc(c.nombre)}</b> (${esc(c.de)} → ${esc(c.a)})`).join(", ")}</div>`;
@@ -170,10 +171,13 @@ function opcionesSimples(opciones) {
     <div class="opcion"><div class="contenido"><span class="letra">${LETRAS[i]}</span>${esc(o)}</div></div>`).join("")}</div>`;
 }
 
-function opcionesConVotos(resultados, ganadora = null) {
+function opcionesConVotos(resultados, ganadora = null, correcta = null) {
   const total = resultados.reduce((s, x) => s + x.votos.length, 0) || 1;
+  const clase = (x) => (correcta !== null && correcta !== undefined
+    ? (x.opcion === correcta ? "correcta" : "")
+    : (x.opcion === ganadora ? "ganadora" : ""));
   return `<div class="opciones">${resultados.map((x) => `
-    <div class="opcion ${x.opcion === ganadora ? "ganadora" : ""}">
+    <div class="opcion ${clase(x)}">
       <div class="barra" style="width:${(100 * x.votos.length) / total}%"></div>
       <div class="contenido">
         <span class="letra">${LETRAS[x.opcion]}</span>${esc(x.texto)}
@@ -183,6 +187,11 @@ function opcionesConVotos(resultados, ganadora = null) {
 }
 
 function cajaRegla(r) {
+  if (r.regla === "examen") {
+    const n = r.acertantes.length;
+    return `<div class="caja ia">✅ La correcta era <b>${LETRAS[r.correcta]} · ${esc(r.opciones[r.correcta])}</b><br>
+            ${n ? `+1 para: <b>${r.acertantes.map(esc).join(", ")}</b>` : "😬 Nadie ha acertado… ¿estudiamos o qué?"}</div>`;
+  }
   if (r.regla === "ia") {
     if (r.ia_pensando) return `<div class="caja ia">🤖 Casi todos pensáis igual… la IA está preparando un contraataque.</div>`;
     const quien = r.defensores && r.defensores.length ? `<br><br>🎤 <b>${r.defensores.map(esc).join(", ")}</b>, te toca.` : "";
