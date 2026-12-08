@@ -1,0 +1,70 @@
+:root {
+  --fondo: #12111a;
+  --panel: #1d1b29;
+  --borde: #2e2b42;
+  --texto: #f2f0ff;
+  --suave: #a29fbd;
+  --acento: #7c5cff;
+  --ok: #2ec4b6;
+  --mal: #ff5c5c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+button {
+  font: inherit; cursor: pointer; border: none; border-radius: 12px;
+  padding: .8em 1.2em; background: var(--acento); color: white; font-weight: 600;
+}
+button.secundario { background: var(--borde); color: var(--texto); }
+button:disabled { opacity: .5; cursor: default; }
+.chip { display: inline-block; padding: .3em .8em; border-radius: 999px; font-weight: 700; font-size: .9em; color: #111; }
+.suave { color: var(--suave); }
+.estado-conexion { position: fixed; top: 8px; right: 8px; font-size: .75em; padding: .2em .6em; border-radius: 6px; background: var(--mal); }
+.estado-conexion.ok { display: none; }
+
+/* ---------- Pantalla (portátil) ---------- */
+.pantalla { display: grid; grid-template-columns: 1fr 280px; min-height: 100vh; }
+.escenario { padding: 40px 56px; display: flex; flex-direction: column; gap: 24px; }
+.lateral { background: var(--panel); border-left: 1px solid var(--borde); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.lateral img { width: 100%; background: white; border-radius: 12px; }
+.lateral .url { font-size: .75em; word-break: break-all; color: var(--suave); }
+.titulo { font-size: 4em; margin: 0; letter-spacing: -1px; }
+.pregunta { font-size: 2.4em; line-height: 1.2; margin: 0; }
+.opciones { display: grid; gap: 14px; }
+.opcion { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; padding: 16px 20px; position: relative; overflow: hidden; }
+.opcion .barra { position: absolute; inset: 0 auto 0 0; background: rgba(124,92,255,.28); transition: width .6s; }
+.opcion .contenido { position: relative; display: flex; gap: 14px; align-items: baseline; font-size: 1.4em; }
+.opcion .letra { font-weight: 800; color: var(--acento); }
+.opcion .nombres { margin-left: auto; font-size: .7em; color: var(--suave); text-align: right; }
+.opcion.ganadora { border-color: var(--acento); }
+.caja { background: var(--panel); border: 1px solid var(--borde); border-radius: 16px; padding: 20px 24px; font-size: 1.3em; }
+.caja.ia { border-color: var(--ok); }
+.caja.minoria { border-color: var(--mal); }
+.contador { font-size: 1.4em; color: var(--suave); }
+.controles { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.lista-jugadores { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.lista-jugadores li { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: var(--fondo); cursor: pointer; }
+.lista-jugadores li.desconectado { opacity: .4; }
+.qr-grande { width: 320px; background: white; border-radius: 16px; }
+.lobby { display: flex; gap: 48px; align-items: center; }
+.revelacion-grande { font-size: 3em; margin: 0; }
+
+/* ---------- Móvil ---------- */
+.movil { max-width: 520px; margin: 0 auto; padding: 20px 18px 40px; display: flex; flex-direction: column; gap: 16px; }
+.movil h1 { margin: 0; font-size: 2em; }
+.movil input { font: inherit; padding: .8em 1em; border-radius: 12px; border: 1px solid var(--borde); background: var(--panel); color: var(--texto); width: 100%; }
+.movil .pregunta { font-size: 1.4em; }
+.boton-opcion { width: 100%; text-align: left; background: var(--panel); border: 2px solid var(--borde); padding: 1em; font-size: 1.1em; font-weight: 500; }
+.boton-opcion.elegida { border-color: var(--acento); background: rgba(124,92,255,.25); }
+.secreto { background: #2a1630; border: 2px dashed var(--mal); border-radius: 14px; padding: 14px; }
+.aviso { background: var(--panel); border-radius: 14px; padding: 16px; font-size: 1.1em; }
+.aviso.fuerte { border: 2px solid var(--mal); font-size: 1.3em; text-align: center; }
+.cabecera-movil { display: flex; justify-content: space-between; align-items: center; color: var(--suave); font-size: .9em; }
+
+@media (max-width: 900px) {
+  .pantalla { grid-template-columns: 1fr; }
+  .escenario { padding: 24px; }
+  .lobby { flex-direction: column; }
+}

@@ -1,0 +1,36 @@
+[
+  {"categoria": "hipotetica", "pregunta": "Tienes que eliminar una de estas cosas del mundo para siempre. ¿Cuál?", "opciones": ["La música", "Internet", "El café", "Los abrazos"]},
+  {"categoria": "hipotetica", "pregunta": "Te ofrecen 1 millón de euros, pero con una condición. ¿Cuál aceptas?", "opciones": ["No usar el móvil durante 5 años", "Vivir 5 años en un pueblo de 200 habitantes", "Que tus padres lean todos tus chats", "Ninguna, no vendo mi alma"]},
+  {"categoria": "hipotetica", "pregunta": "Puedes borrar un recuerdo para siempre. ¿Lo harías?", "opciones": ["Sí, tengo uno clarísimo", "No, todo me ha hecho quien soy", "Solo si pudiera recuperarlo"]},
+  {"categoria": "hipotetica", "pregunta": "Vivir 200 años, pero…", "opciones": ["Siempre en la misma ciudad", "Sin poder enamorarte", "Sabiendo el día exacto de tu muerte", "Prefiero vivir lo normal"]},
+  {"categoria": "hipotetica", "pregunta": "Mañana despiertas con un superpoder, pero todo el mundo lo sabe. ¿Cuál eliges?", "opciones": ["Leer mentes", "Ser invisible", "Volar", "Pausar el tiempo"]},
+  {"categoria": "hipotetica", "pregunta": "Puedes saber una verdad absoluta. ¿Cuál?", "opciones": ["Si hay algo después de morir", "Qué piensa de verdad de ti tu mejor amigo", "Cuándo vas a morir", "Prefiero no saber nada"]},
+
+  {"categoria": "incomoda", "pregunta": "¿Mirarías el móvil de tu pareja si tuvieras la oportunidad y nadie se enterara?", "opciones": ["Sí, sin dudarlo", "Solo si sospechara algo", "Nunca"]},
+  {"categoria": "incomoda", "pregunta": "¿Volverías con tu ex por 10.000 €? (mínimo un año)", "opciones": ["Sí, el dinero es el dinero", "Depende de qué ex", "Ni por un millón"]},
+  {"categoria": "incomoda", "pregunta": "¿Qué es peor que te pillen?", "opciones": ["Stalkeando a tu ex", "Hablando mal de un amigo", "Llorando con una peli infantil", "Cantando solo en el baño"]},
+  {"categoria": "incomoda", "pregunta": "Tu mejor amigo empieza a salir con alguien que te cae fatal. ¿Qué haces?", "opciones": ["Se lo digo a la cara", "Me callo y sonrío", "Me alejo poco a poco", "Intento que me caiga bien"]},
+  {"categoria": "incomoda", "pregunta": "¿Contarías un secreto grave de un amigo si eso salvara a otro amigo de un problema?", "opciones": ["Sí", "No, un secreto es un secreto", "Depende de quién sea más amigo"]},
+  {"categoria": "incomoda", "pregunta": "¿Qué te da más vergüenza que vea tu familia?", "opciones": ["Tu historial de búsqueda", "Tus audios de WhatsApp", "Tu cuenta bancaria", "Tus fotos de hace 5 años"]},
+
+  {"categoria": "polemica", "pregunta": "¿Está bien mentir en una entrevista de trabajo?", "opciones": ["Sí, todo el mundo lo hace", "Exagerar sí, mentir no", "Nunca"]},
+  {"categoria": "polemica", "pregunta": "¿El esfuerzo está sobrevalorado?", "opciones": ["Sí, manda la suerte y los contactos", "No, el esfuerzo siempre se nota", "Depende de dónde hayas nacido"]},
+  {"categoria": "polemica", "pregunta": "¿Copiar en un examen es tan grave como dicen?", "opciones": ["Es robar al resto", "Es sobrevivir al sistema", "Grave solo si te pillan"]},
+  {"categoria": "polemica", "pregunta": "¿Debería ser obligatorio aprobar un examen para poder votar?", "opciones": ["Sí", "No, votar es un derecho", "Solo un examen muy básico"]},
+  {"categoria": "polemica", "pregunta": "¿La IA va a dejar sin trabajo a los ingenieros informáticos?", "opciones": ["Sí, estamos estudiando para nada", "Solo a los mediocres", "No, cambiará el trabajo pero no lo quitará"]},
+  {"categoria": "polemica", "pregunta": "¿Es moralmente aceptable comer carne en 2026?", "opciones": ["Sí, sin problema", "Sí, pero menos", "No"]},
+  {"categoria": "polemica", "pregunta": "¿Ser influencer es un trabajo de verdad?", "opciones": ["Sí, y de los difíciles", "Es un trabajo, pero no un oficio", "No"]},
+
+  {"categoria": "existencial", "pregunta": "¿Preferirías una vida feliz pero olvidada o una difícil pero recordada?", "opciones": ["Feliz y olvidada", "Difícil y recordada"]},
+  {"categoria": "existencial", "pregunta": "¿Somos libres de verdad?", "opciones": ["Sí, decidimos nosotros", "No, todo está determinado", "Un poco de cada"]},
+  {"categoria": "existencial", "pregunta": "¿Qué da más sentido a la vida?", "opciones": ["El amor", "Crear algo propio", "Ayudar a otros", "Nada, se lo damos nosotros"]},
+  {"categoria": "existencial", "pregunta": "Si pudieras subir tu mente a un ordenador y vivir para siempre, ¿lo harías?", "opciones": ["Sí", "No, eso ya no sería yo", "Solo cuando fuera muy mayor"]},
+  {"categoria": "existencial", "pregunta": "¿El dinero da la felicidad?", "opciones": ["Sí", "No", "No, pero ayuda muchísimo"]},
+
+  {"categoria": "quien", "pregunta": "¿Quién es más probable que acabe siendo millonario y no avise a nadie?", "opciones": null},
+  {"categoria": "quien", "pregunta": "¿Quién es más probable que llore viendo una peli de Pixar?", "opciones": null},
+  {"categoria": "quien", "pregunta": "¿Quién es más probable que se una a una secta sin darse cuenta?", "opciones": null},
+  {"categoria": "quien", "pregunta": "¿Quién es más probable que suspenda una asignatura por no presentarse al examen?", "opciones": null},
+  {"categoria": "quien", "pregunta": "¿Quién es más probable que sobreviva a un apocalipsis zombi?", "opciones": null},
+  {"categoria": "quien", "pregunta": "¿Quién es más probable que vuelva con su ex?", "opciones": null}
+]

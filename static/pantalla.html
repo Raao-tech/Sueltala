@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Mójate! · Pantalla</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <div id="conexion" class="estado-conexion">Sin conexión…</div>
+  <div class="pantalla">
+    <main id="escenario" class="escenario"></main>
+    <aside class="lateral">
+      <img id="qr-lateral" alt="QR para unirse">
+      <div class="url" id="url-unirse"></div>
+      <strong>Jugadores</strong>
+      <ul id="jugadores" class="lista-jugadores"></ul>
+      <div class="suave" style="font-size:.8em">Toca un jugador para expulsarlo.<br>Espacio o → = siguiente.</div>
+      <div class="controles">
+        <button class="secundario" id="btn-saltar">Saltar pregunta</button>
+        <button class="secundario" id="btn-reiniciar">Reiniciar</button>
+      </div>
+    </aside>
+  </div>
+  <script src="/static/comun.js"></script>
+  <script src="/static/pantalla.js"></script>
+</body>
+</html>
