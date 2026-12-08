@@ -11,7 +11,7 @@ import os
 import httpx
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
-MODELO_POR_DEFECTO = "llama-3.3-70b-versatile"
+MODELO_POR_DEFECTO = "openai/gpt-oss-120b"
 
 SISTEMA = (
     "Eres el moderador provocador de ¡Suéltala!, un juego de debate entre amigos "
@@ -36,8 +36,11 @@ async def contraargumento(pregunta: str, opciones: list[str], mayoritaria: int) 
         "messages": [{"role": "system", "content": SISTEMA},
                      {"role": "user", "content": usuario}],
         "temperature": 0.9,
-        "max_tokens": 200,
+        # holgado: los modelos que razonan (gpt-oss, qwen) gastan tokens pensando antes de responder
+        "max_tokens": 1000,
     }
+    if "gpt-oss" in cuerpo["model"]:
+        cuerpo["reasoning_effort"] = "low"   # que piense poco: queremos rapidez
     try:
         async with httpx.AsyncClient(timeout=15) as cliente:
             resp = await cliente.post(URL, json=cuerpo,
