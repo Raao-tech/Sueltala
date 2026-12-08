@@ -37,6 +37,7 @@ CATEGORIAS = {
     "hipotetica": "situación hipotética",
     "dilema": "dilema '¿qué prefieres?' donde todas las opciones duelen",
     "incomoda": "pregunta incómoda sobre la vida personal, amigos o relaciones",
+    "amor": "amor, ligues, crushes, exes y celos (picante pero sin contenido sexual explícito)",
     "polemica": "tema polémico donde la gente se moja",
     "existencial": "pregunta existencial o filosófica",
     "uni": "vida universitaria, la carrera y el futuro laboral",

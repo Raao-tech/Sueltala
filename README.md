@@ -6,7 +6,7 @@ jugador entra desde su **móvil** escaneando un QR (estilo Jackbox/Kahoot).
 Sale una pregunta (hipotética, incómoda, polémica, existencial o *¿quién es más
 probable que…?*), todos votan en secreto, se revela quién votó qué y… a debatir.
 
-> Estado: v0.2 — modo debate con ajustes, relojes, partidas con podio, 130 preguntas
+> Estado: v0.2 — modo debate con ajustes, relojes, partidas con podio, 170 preguntas
 > clasificadas y gatos 🐱. El Pictionary con webcam está pendiente (ver [Ideas futuras](#ideas-futuras)).
 
 ---
@@ -116,13 +116,13 @@ Si algo falla, lee [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ### Añadir preguntas
 
-En `preguntas.json` (130 preguntas de serie), cada pregunta es:
+En `preguntas.json` (170 preguntas de serie), cada pregunta es:
 
 ```json
 {"categoria": "polemica", "picante": 2, "pregunta": "¿…?", "opciones": ["A", "B", "C"]}
 ```
 
-- Categorías: `hipotetica`, `dilema`, `incomoda`, `polemica`, `existencial`, `uni`, `quien`.
+- Categorías: `hipotetica`, `dilema`, `incomoda`, `amor`, `polemica`, `existencial`, `uni`, `quien`.
 - `picante`: 1 suave · 2 medio · 3 sin filtro.
 - En `quien` pon `"opciones": null`: las opciones serán los nombres de los jugadores.
 - Entre 2 y 4 opciones. Ejecuta `python -m pytest -q` después: hay un test que valida el fichero.

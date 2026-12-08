@@ -299,7 +299,7 @@ def test_bateria_real_es_valida():
     assert len(preguntas) >= 100
     claves = set()
     for p in preguntas:
-        assert p["categoria"] in {"hipotetica", "dilema", "incomoda", "polemica", "existencial", "uni", "quien"}
+        assert p["categoria"] in {"hipotetica", "dilema", "incomoda", "polemica", "existencial", "uni", "quien", "amor"}
         assert p["picante"] in (1, 2, 3)
         if p["categoria"] != "quien":
             assert 2 <= len(p["opciones"]) <= 4

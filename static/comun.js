@@ -4,6 +4,7 @@ const CATEGORIAS = {
   hipotetica: { emoji: "🌀", nombre: "Hipotética", color: "#7c5cff" },
   dilema: { emoji: "🤔", nombre: "¿Qué prefieres?", color: "#4ea8ff" },
   incomoda: { emoji: "🔥", nombre: "Incómoda", color: "#ff5c5c" },
+  amor: { emoji: "💘", nombre: "Amor y ligues", color: "#ff9ec7" },
   polemica: { emoji: "⚖️", nombre: "Polémica", color: "#ffb020" },
   existencial: { emoji: "🧠", nombre: "Existencial", color: "#2ec4b6" },
   uni: { emoji: "🎓", nombre: "Vida uni", color: "#9be564" },

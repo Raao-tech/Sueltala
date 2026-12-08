@@ -1222,5 +1222,383 @@
   "picante": 3,
   "pregunta": "¿Quién es más probable que cuente un secreto de este grupo?",
   "opciones": null
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿En la primera cita…?",
+  "opciones": [
+   "Beso seguro",
+   "Beso solo si hay química clarísima",
+   "Nada, hay que ir despacio"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Quién debería escribir primero después de una cita?",
+  "opciones": [
+   "El que la propuso",
+   "El que más interés tenga",
+   "Da igual, el que quiera",
+   "Nadie, que fluya"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Cuánto tardas en contestar a alguien que te gusta?",
+  "opciones": [
+   "Al momento",
+   "Unos minutos para no parecer desesperado",
+   "Horas, a propósito",
+   "Depende de cuánto me guste"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Qué te echa para atrás más rápido en alguien?",
+  "opciones": [
+   "Que sea borde con camareros",
+   "Que mire el móvil todo el rato",
+   "Que solo hable de sí mismo",
+   "Que tenga mala higiene"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Las apps de ligar…?",
+  "opciones": [
+   "Las uso sin vergüenza",
+   "Las he usado y no lo cuento",
+   "Nunca, prefiero conocer en persona"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Seguir siendo amigo de un ex es posible?",
+  "opciones": [
+   "Sí, sin problema",
+   "Solo si ya no hay sentimientos",
+   "No, nunca funciona"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Qué es peor?",
+  "opciones": [
+   "Que te hagan ghosting",
+   "Que te digan claramente que no les gustas"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "Tu crush sube una story. ¿Qué haces?",
+  "opciones": [
+   "Reacciono",
+   "La veo y nada más",
+   "La veo 3 veces y no reacciono",
+   "Contesto con algo ingenioso"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Celos en una pareja?",
+  "opciones": [
+   "Un poco es normal y hasta bonito",
+   "Ninguno, son una red flag",
+   "Depende de la situación"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Qué pesa más al elegir pareja?",
+  "opciones": [
+   "Que te atraiga físicamente",
+   "Que te haga reír",
+   "Que tenga ambición",
+   "Que te dé paz"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Te declararías tú si te gusta mucho alguien?",
+  "opciones": [
+   "Sí, sin miedo",
+   "Solo si estoy seguro de que es mutuo",
+   "No, espero a que dé el paso"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Revisarías la ubicación de tu pareja si la compartís?",
+  "opciones": [
+   "Sí, para eso está",
+   "Solo si llega tarde",
+   "Nunca, es de controladores"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "¿Mejor amigo del sexo que te atrae: puede ser solo amistad?",
+  "opciones": [
+   "Sí, totalmente",
+   "Al principio sí, luego alguien cae",
+   "No, siempre hay algo"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 2,
+  "pregunta": "Tu pareja sigue en contacto diario con su ex.",
+  "opciones": [
+   "Me da igual",
+   "Me molesta, pero no digo nada",
+   "Lo hablamos",
+   "Fin de la relación"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Te has liado con alguien solo para olvidar a otra persona?",
+  "opciones": [
+   "Sí",
+   "Casi",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Has stalkeado a la nueva pareja de tu ex?",
+  "opciones": [
+   "Sí, a fondo",
+   "Un poco",
+   "Nunca, paso"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Saldrías con alguien de esta clase?",
+  "opciones": [
+   "Sí, y sé con quién",
+   "Puede",
+   "Ni de broma, nada en el trabajo ni en clase"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Has escrito a tu ex de madrugada?",
+  "opciones": [
+   "Sí, y me arrepentí",
+   "Sí, y salió bien",
+   "Lo escribí pero no lo envié",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Una relación abierta?",
+  "opciones": [
+   "Me lo plantearía",
+   "Solo si los dos lo queremos de verdad",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Qué es peor que tu pareja te oculte?",
+  "opciones": [
+   "Que sigue hablando con su ex",
+   "Una deuda grande",
+   "Que tiene otro perfil en redes",
+   "Que no te ha presentado a sus amigos"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Has fingido que te gustaba alguien para conseguir algo?",
+  "opciones": [
+   "Sí",
+   "Una vez",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Volverías con alguien que te puso los cuernos si te lo pide llorando?",
+  "opciones": [
+   "Sí",
+   "Depende de todo",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Has tenido un crush con el ex de un amigo o amiga?",
+  "opciones": [
+   "Sí",
+   "Alguna vez se me pasó por la cabeza",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Cuánto tiempo hay que esperar para salir con alguien después de una ruptura?",
+  "opciones": [
+   "Nada, a vivir",
+   "Unas semanas",
+   "Meses",
+   "Lo que haga falta para estar bien"
+  ]
+ },
+ {
+  "categoria": "amor",
+  "picante": 3,
+  "pregunta": "¿Le enseñarías tus conversaciones con tu crush a tus amigos para que te aconsejen?",
+  "opciones": [
+   "Sí, captura a captura",
+   "Solo resumo",
+   "Nunca, es privado"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "¿Qué secreto te costaría más que saliera a la luz?",
+  "opciones": [
+   "Algo de amor",
+   "Algo de dinero",
+   "Algo que dije de alguien",
+   "Algo de mi familia"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 2,
+  "pregunta": "¿Le has leído los mensajes a alguien sin permiso?",
+  "opciones": [
+   "Sí",
+   "Alguna vez de reojo",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 3,
+  "pregunta": "¿Te has enamorado de alguien que tenía pareja?",
+  "opciones": [
+   "Sí",
+   "Casi",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 3,
+  "pregunta": "¿Has mentido a tus padres sobre dónde ibas a dormir?",
+  "opciones": [
+   "Sí, más de una vez",
+   "Una vez",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "incomoda",
+  "picante": 3,
+  "pregunta": "¿Has bloqueado a alguien de este grupo alguna vez (aunque fuera un rato)?",
+  "opciones": [
+   "Sí",
+   "Lo pensé",
+   "Nunca"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 2,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Que tu crush lea todos tus chats con tus amigos",
+   "Que tus amigos lean todos tus chats con tu crush"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 3,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Saber cuántas personas han estado enamoradas de ti",
+   "Saber de cuántas has estado enamorado sin darte cuenta"
+  ]
+ },
+ {
+  "categoria": "dilema",
+  "picante": 3,
+  "pregunta": "¿Qué prefieres?",
+  "opciones": [
+   "Una pareja que te quiera más de lo que tú la quieres",
+   "Querer tú más de lo que te quieren"
+  ]
+ },
+ {
+  "categoria": "quien",
+  "picante": 2,
+  "pregunta": "¿Quién es más probable que tenga un crush secreto en esta clase?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 2,
+  "pregunta": "¿Quién es más probable que se enamore en la primera cita?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 2,
+  "pregunta": "¿Quién es más probable que haga ghosting?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 3,
+  "pregunta": "¿Quién es más probable que le escriba a su ex esta noche?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 3,
+  "pregunta": "¿Quién es más probable que tenga más matches en las apps?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 3,
+  "pregunta": "¿Quién es más probable que se líe con alguien en la próxima fiesta?",
+  "opciones": null
+ },
+ {
+  "categoria": "quien",
+  "picante": 3,
+  "pregunta": "¿Quién es más probable que tenga una relación secreta ahora mismo?",
+  "opciones": null
  }
 ]
