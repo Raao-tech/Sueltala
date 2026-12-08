@@ -1,5 +1,5 @@
 """
-Lógica pura del juego ¡Mójate!
+Lógica pura del juego ¡Suéltala!
 
 Aquí NO hay red, ni WebSockets, ni IA: solo el estado de la partida y las
 reglas. Por eso se puede probar con tests sin levantar el servidor

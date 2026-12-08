@@ -1,4 +1,4 @@
-# Arquitectura de ¡Mójate!
+# Arquitectura de ¡Suéltala!
 
 Este documento explica cómo encajan las piezas, para que puedas entender y
 arreglar el juego si algo se rompe.

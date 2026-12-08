@@ -1,8 +1,8 @@
 // Página del móvil: unirse, votar y señalar al infiltrado.
 
 const app = document.getElementById("app");
-let miId = localStorage.getItem("mojate_id");
-let miNombre = localStorage.getItem("mojate_nombre");
+let miId = localStorage.getItem("sueltala_id");
+let miNombre = localStorage.getItem("sueltala_nombre");
 let estado = null;
 let conexion = null;
 
@@ -10,7 +10,7 @@ if (miNombre) entrar(); else pintarEntrada();
 
 function pintarEntrada() {
   app.innerHTML = `
-    <h1>¡Mójate!</h1>
+    <h1>¡Suéltala!</h1>
     <p class="suave">Escribe tu nombre para entrar en la partida.</p>
     <input id="nombre" maxlength="20" placeholder="Tu nombre" value="${esc(miNombre || "")}" autofocus>
     <button id="btn-entrar">Entrar</button>`;
@@ -18,7 +18,7 @@ function pintarEntrada() {
   const ir = () => {
     if (!input.value.trim()) return;
     miNombre = input.value.trim();
-    localStorage.setItem("mojate_nombre", miNombre);
+    localStorage.setItem("sueltala_nombre", miNombre);
     entrar();
   };
   document.getElementById("btn-entrar").onclick = ir;
@@ -36,9 +36,9 @@ function entrar() {
 function alMensaje(datos) {
   if (datos.tipo === "bienvenida") {
     miId = datos.id;
-    localStorage.setItem("mojate_id", miId);
+    localStorage.setItem("sueltala_id", miId);
   } else if (datos.tipo === "expulsado") {
-    localStorage.removeItem("mojate_id");
+    localStorage.removeItem("sueltala_id");
     app.innerHTML = `<h1>👋</h1><p class="aviso">Te han sacado de la partida. Recarga la página para volver a entrar.</p>`;
     conexion = null;
   } else if (datos.tipo === "estado") {

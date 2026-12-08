@@ -14,7 +14,7 @@ URL = "https://api.groq.com/openai/v1/chat/completions"
 MODELO_POR_DEFECTO = "llama-3.3-70b-versatile"
 
 SISTEMA = (
-    "Eres el moderador provocador de ¡Mójate!, un juego de debate entre amigos "
+    "Eres el moderador provocador de ¡Suéltala!, un juego de debate entre amigos "
     "universitarios en Madrid. Casi todo el grupo ha elegido la misma opción. Tu trabajo "
     "es reabrir el debate con UN contraargumento potente, ingenioso y concreto contra la "
     "opción ganadora. Máximo 60 palabras. Español de España, tono desenfadado y con chispa, "

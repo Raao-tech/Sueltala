@@ -36,7 +36,7 @@ function pintar() {
   let html = "";
   if (f === "lobby") {
     html = `
-      <h1 class="titulo">¡Mójate!</h1>
+      <h1 class="titulo">¡Suéltala!</h1>
       <div class="lobby">
         <img class="qr-grande" src="${QR}" alt="QR">
         <div>

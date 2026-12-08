@@ -1,5 +1,5 @@
 """
-Servidor de ¡Mójate! (FastAPI + WebSockets).
+Servidor de ¡Suéltala! (FastAPI + WebSockets).
 
 Rutas:
     GET  /            -> pantalla del portátil (static/pantalla.html)
@@ -34,7 +34,7 @@ load_dotenv(RAIZ / ".env")
 with open(RAIZ / "preguntas.json", encoding="utf-8") as f:
     PREGUNTAS = json.load(f)
 
-app = FastAPI(title="¡Mójate!")
+app = FastAPI(title="¡Suéltala!")
 app.mount("/static", StaticFiles(directory=RAIZ / "static"), name="static")
 
 juego = Juego(PREGUNTAS)

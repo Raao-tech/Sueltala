@@ -1,4 +1,4 @@
-# ¡Mójate! 🗣️
+# ¡Suéltala! 🗣️
 
 Juego de debate para jugar en grupo: el **portátil** hace de pantalla común y cada
 jugador entra desde su **móvil** escaneando un QR (estilo Jackbox/Kahoot).
@@ -35,8 +35,8 @@ Los umbrales y puntos se cambian arriba del todo en [`app/game.py`](app/game.py)
 ## Puesta en marcha (Fedora / Linux)
 
 ```bash
-git clone https://github.com/Raao-tech/Mojate.git
-cd Mojate
+git clone https://github.com/Raao-tech/Sueltala.git
+cd Sueltala
 ./scripts/arrancar.sh          # crea el entorno virtual, instala y arranca en :8000
 ```
 
@@ -81,7 +81,7 @@ incluido) se conectan a esa red y abrís `http://IP-DEL-PORTÁTIL:8000`
 ## Estructura del proyecto
 
 ```
-Mojate/
+Sueltala/
 ├── app/
 │   ├── game.py        ← EL CEREBRO: estado, fases y reglas. Sin red. Con tests.
 │   ├── main.py        ← Servidor: rutas HTTP, WebSockets y difusión del estado.
