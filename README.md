@@ -147,3 +147,16 @@ En `preguntas.json` (245 preguntas de serie), cada pregunta es:
 - Que los jugadores escriban preguntas desde el móvil antes de empezar.
 - Puntos por convencer (si alguien se pasa a tu opción en el segundo voto).
 - Sonidos opcionales.
+
+### Mejoras tras la partida en ORGEM (9 dic 2026)
+
+**Tiempos del infiltrado**
+- Fases separadas con su propio contador: pistas/defensa → debate → votación del infiltrado.
+- Tiempo del infiltrado configurable aparte en ⚙️ (p. ej. 30 / 60 / 90 s), según cuánta gente juegue.
+- Aviso visual o sonoro cuando quedan 10 s.
+
+**Explicar las reglas más rápido**
+- Pantalla de reglas en 3 pasos (una frase + un icono cada uno) antes de la primera ronda.
+- Ronda de práctica guiada, sin puntos.
+- Botón «¿Cómo se juega?» siempre visible durante la partida.
+- Recordatorio en cada fase: una línea arriba que diga qué toca hacer ahora.
